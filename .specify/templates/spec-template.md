@@ -18,10 +18,10 @@ Currently, puzzles are manually designed, limiting replayability and progression
 
 ## Goals
 
-*   Automate puzzle creation to enhance replayability.
-*   Ensure every generated puzzle is solvable and has a unique solution.
-*   Support a range of difficulties to cater to different skill levels.
-*   Provide a seamless user experience with near-instant puzzle generation.
+- Automate puzzle creation to enhance replayability.
+- Ensure every generated puzzle is solvable and has a unique solution.
+- Support a range of difficulties to cater to different skill levels.
+- Provide a seamless user experience with near-instant puzzle generation.
 
 ## User Scenarios & Testing
 
@@ -71,63 +71,63 @@ As a player, I want to know that every puzzle I play is logically consistent and
 
 ### Functional Requirements
 
-*   **FR-001**: The system MUST generate puzzles with a variable number of suspects based on difficulty.
-*   **FR-002**: Each suspect MUST be assigned a hidden persona: "Truth-teller" (always tells truth) or "Liar" (always lies).
-*   **FR-003**: The system MUST generate a statement for each suspect.
-*   **FR-004**: Statements MUST use logical primitives:
-    *   Identity: "X is a Truth-teller / Liar"
-    *   Negation: "X is not a Truth-teller"
-    *   Compound (Medium/Hard): "X is a Truth-teller AND Y is a Liar"
-*   **FR-005**: The system MUST validate that the puzzle has exactly one solution before outputting it.
-*   **FR-006**: Difficulty parameters MUST be:
-    *   **Easy**: 2-3 suspects, identity statements only.
-    *   **Medium**: 4-5 suspects, includes negation and AND/OR operators.
-    *   **Hard**: 6+ suspects, includes self-reference and nested logical conditions.
+- **FR-001**: The system MUST generate puzzles with a variable number of suspects based on difficulty.
+- **FR-002**: Each suspect MUST be assigned a hidden persona: "Truth-teller" (always tells truth) or "Liar" (always lies).
+- **FR-003**: The system MUST generate a statement for each suspect.
+- **FR-004**: Statements MUST use logical primitives:
+  - Identity: "X is a Truth-teller / Liar"
+  - Negation: "X is not a Truth-teller"
+  - Compound (Medium/Hard): "X is a Truth-teller AND Y is a Liar"
+- **FR-005**: The system MUST validate that the puzzle has exactly one solution before outputting it.
+- **FR-006**: Difficulty parameters MUST be:
+  - **Easy**: 2-3 suspects, identity statements only.
+  - **Medium**: 4-5 suspects, includes negation and AND/OR operators.
+  - **Hard**: 6+ suspects, includes self-reference and nested logical conditions.
 
 ### Non-Functional Requirements
 
-*   **NFR-001**: **Performance**: Puzzle generation and validation MUST complete in under 1 second.
-*   **NFR-002**: **Determinism**: The generator SHOULD support seed-based generation to allow sharing specific puzzles.
-*   **NFR-003**: **Client-Side Execution**: Generation MUST happen entirely in the browser (Vanilla JS).
+- **NFR-001**: **Performance**: Puzzle generation and validation MUST complete in under 1 second.
+- **NFR-002**: **Determinism**: The generator SHOULD support seed-based generation to allow sharing specific puzzles.
+- **NFR-003**: **Client-Side Execution**: Generation MUST happen entirely in the browser (Vanilla JS).
 
 ### Key Entities
 
-*   **Suspect**: Represents a character in the puzzle. Attributes: `id`, `name`, `persona` (Truth-teller/Liar), `statement`.
-*   **Puzzle**: The container for a single challenge. Attributes: `difficulty`, `suspects[]`, `solution`.
-*   **Statement**: The logical claim made by a suspect. Attributes: `text`, `logic_expression`.
+- **Suspect**: Represents a character in the puzzle. Attributes: `id`, `name`, `persona` (Truth-teller/Liar), `statement`.
+- **Puzzle**: The container for a single challenge. Attributes: `difficulty`, `suspects[]`, `solution`.
+- **Statement**: The logical claim made by a suspect. Attributes: `text`, `logic_expression`.
 
 ## Edge Cases
 
-*   **Generation Failure**: If the system cannot find a valid puzzle after 3 attempts, it should fall back to a pre-defined "safe" puzzle and log an error.
-*   **Ambiguity**: Puzzles with zero or multiple solutions must be discarded during the generation phase.
-*   **Resource Exhaustion**: If suspect names are limited, the system should use a combination of names and titles to ensure uniqueness.
+- **Generation Failure**: If the system cannot find a valid puzzle after 3 attempts, it should fall back to a pre-defined "safe" puzzle and log an error.
+- **Ambiguity**: Puzzles with zero or multiple solutions must be discarded during the generation phase.
+- **Resource Exhaustion**: If suspect names are limited, the system should use a combination of names and titles to ensure uniqueness.
 
 ## Assumptions
 
-*   A UI component exists to render a variable list of suspects and their text statements.
-*   The "Truth and Lies" logic rules are standard (Liar always flips the truth value of their statement).
-*   Browser environment has sufficient processing power for brute-force validation of up to 10 suspects.
+- A UI component exists to render a variable list of suspects and their text statements.
+- The "Truth and Lies" logic rules are standard (Liar always flips the truth value of their statement).
+- Browser environment has sufficient processing power for brute-force validation of up to 10 suspects.
 
 ## Constraints
 
-*   Must be compatible with the existing Vanilla JS architecture.
-*   Must not rely on external libraries for the core generation logic.
+- Must be compatible with the existing Vanilla JS architecture.
+- Must not rely on external libraries for the core generation logic.
 
 ## Acceptance Criteria (EARS)
 
-*   **Ubiquitous**: The Random Puzzle Generator shall ensure every puzzle is logically consistent.
-*   **Event-driven**: When a user selects a difficulty level, the system shall generate a puzzle within 1 second.
-*   **State-driven**: While a puzzle is being generated, the system shall verify the uniqueness of the solution.
-*   **Unwanted behavior**: If the generation exceeds 1 second, then the system shall return a pre-generated puzzle to avoid UI hang.
+- **Ubiquitous**: The Random Puzzle Generator shall ensure every puzzle is logically consistent.
+- **Event-driven**: When a user selects a difficulty level, the system shall generate a puzzle within 1 second.
+- **State-driven**: While a puzzle is being generated, the system shall verify the uniqueness of the solution.
+- **Unwanted behavior**: If the generation exceeds 1 second, then the system shall return a pre-generated puzzle to avoid UI hang.
 
 ## Success Metrics
 
-*   **Generation Speed**: 95% of puzzles generated in < 500ms.
-*   **Solvability Rate**: 100% of puzzles presented to the user have exactly one solution.
-*   **Difficulty Accuracy**: 100% of "Easy" puzzles have exactly the defined number of suspects.
+- **Generation Speed**: 95% of puzzles generated in < 500ms.
+- **Solvability Rate**: 100% of puzzles presented to the user have exactly one solution.
+- **Difficulty Accuracy**: 100% of "Easy" puzzles have exactly the defined number of suspects.
 
 ## Future Considerations
 
-*   **Custom Difficulty**: Allow users to set specific suspect counts and statement complexity.
-*   **Daily Puzzle**: A specific seed used globally for 24 hours.
-*   **Hint System Integration**: The generator could mark specific suspects as "Easier to deduce" for hint logic.
+- **Custom Difficulty**: Allow users to set specific suspect counts and statement complexity.
+- **Daily Puzzle**: A specific seed used globally for 24 hours.
+- **Hint System Integration**: The generator could mark specific suspects as "Easier to deduce" for hint logic.

@@ -2,13 +2,50 @@
   "name": "truth-logic-react",
   "version": "1.0.0",
   "private": true,
+  "description": "Uncover Truth is a full-stack AGPLv3 logic puzzle game built with React, Vite, Express, Docker, automated tests, and GitLab compliance tooling.",
+  "license": "AGPL-3.0-only",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "install:all": "npm.cmd install --prefix server && npm.cmd install --prefix client",
+    "install:all": "npm install",
     "dev": "node server/index.js",
-    "build": "npm.cmd install --prefix server && npm.cmd install --prefix client && npm.cmd run build --prefix client",
-    "start": "node server/index.js"
+    "build": "npm run build --workspace client",
+    "start": "node server/index.js",
+    "lint": "eslint client server shared",
+    "lint:fix": "eslint client server shared --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "knip": "knip",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "audit": "npm audit --audit-level=high",
+    "changelog": "git-cliff -o CHANGELOG.md"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@vitejs/plugin-react": "^6.0.2",
+    "@vitest/coverage-v8": "^4.1.8",
+    "eslint": "^9.18.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.3",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "jsdom": "^25.0.1",
+    "knip": "^5.42.2",
+    "node-mocks-http": "^1.16.2",
+    "prettier": "^3.4.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "supertest": "^7.0.0",
+    "vitest": "^4.1.8"
   }
 }

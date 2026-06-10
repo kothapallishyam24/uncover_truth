@@ -33,7 +33,7 @@ const DIFFICULTIES = {
   }
 };
 
-function evaluateRule(rule, assignments) {
+export function evaluateRule(rule, assignments) {
   if (rule.type === "role") {
     const role = assignments[rule.suspect];
     return role ? role === rule.role : null;
@@ -48,7 +48,7 @@ function evaluateRule(rule, assignments) {
   return null;
 }
 
-function evaluateStatement(statement, assignments) {
+export function evaluateStatement(statement, assignments) {
   const speakerRole = assignments[statement.speaker];
   const ruleResult = evaluateRule(statement.rule, assignments);
 
@@ -62,7 +62,7 @@ function evaluateStatement(statement, assignments) {
   };
 }
 
-function formatTime(seconds) {
+export function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60);
   const rest = seconds % 60;
   return `${minutes}:${String(rest).padStart(2, "0")}`;
@@ -71,13 +71,23 @@ function formatTime(seconds) {
 function highlight(text) {
   const parts = text.split(/(truth-teller|liar)/gi);
   return parts.map((part, index) => {
-    if (/truth-teller/i.test(part)) return <span className="keyword truth-word" key={index}>{part}</span>;
-    if (/liar/i.test(part)) return <span className="keyword liar-word" key={index}>{part}</span>;
+    if (/truth-teller/i.test(part))
+      return (
+        <span className="keyword truth-word" key={index}>
+          {part}
+        </span>
+      );
+    if (/liar/i.test(part))
+      return (
+        <span className="keyword liar-word" key={index}>
+          {part}
+        </span>
+      );
     return part;
   });
 }
 
-function App() {
+export function App() {
   const [levels, setLevels] = useState([]);
   const [screen, setScreen] = useState("home");
   const [currentLevel, setCurrentLevel] = useState(0);
@@ -122,7 +132,7 @@ function App() {
       });
     }, 1000);
     return () => window.clearInterval(timerId);
-  }, [screen, solved, level?.id, difficulty]);
+  }, [screen, solved, level, difficulty]);
 
   const evaluations = useMemo(() => {
     if (!level) return [];
@@ -200,7 +210,11 @@ function App() {
       } else {
         setShake(true);
         window.setTimeout(() => setShake(false), 400);
-        setFeedback({ type: "fail", title: "Not quite", body: "Some statements contradict your assignment. The red indicators show where the logic breaks." });
+        setFeedback({
+          type: "fail",
+          title: "Not quite",
+          body: "Some statements contradict your assignment. The red indicators show where the logic breaks."
+        });
       }
     } catch {
       setFeedback({ type: "fail", title: "Check failed", body: "The server could not validate the solution." });
@@ -225,23 +239,36 @@ function App() {
   return (
     <>
       <nav className="topbar">
-        <div className="brand"><Scale size={18} /> Truth<span>&</span>Lies</div>
+        <div className="brand">
+          <Scale size={18} /> Truth<span>&</span>Lies
+        </div>
         <div className="nav-meta">
           <span className="score-pill">{score} pts</span>
-          <span className={`timer-pill ${timeLeft <= 20 && screen === "game" ? "urgent" : ""}`}>{screen === "game" ? formatTime(timeLeft) : "--:--"}</span>
+          <span className={`timer-pill ${timeLeft <= 20 && screen === "game" ? "urgent" : ""}`}>
+            {screen === "game" ? formatTime(timeLeft) : "--:--"}
+          </span>
         </div>
       </nav>
 
       {screen === "home" && (
         <main className="screen home-screen">
           <div className="home-badge">Logic Puzzle Game</div>
-          <h1>Uncover the <span>Truth & Lies</span></h1>
-          <p>Suspects make statements about each other. Some tell the truth. Some lie. Find the only consistent assignment.</p>
+          <h1>
+            Uncover the <span>Truth & Lies</span>
+          </h1>
+          <p>
+            Suspects make statements about each other. Some tell the truth. Some lie. Find the only consistent
+            assignment.
+          </p>
           <div className="difficulty-grid" aria-label="Choose difficulty">
             {Object.entries(DIFFICULTIES).map(([key, mode]) => {
               const Icon = mode.icon;
               return (
-                <button className={`difficulty-card ${difficulty === key ? "active" : ""}`} key={key} onClick={() => setDifficulty(key)}>
+                <button
+                  className={`difficulty-card ${difficulty === key ? "active" : ""}`}
+                  key={key}
+                  onClick={() => setDifficulty(key)}
+                >
                   <Icon size={24} />
                   <strong>{mode.label}</strong>
                   <span>{mode.summary}</span>
@@ -251,11 +278,22 @@ function App() {
             })}
           </div>
           <div className="feature-grid">
-            <div><Sparkles size={28} /><strong>{selectedLevels.length} Levels</strong></div>
-            <div><Timer size={28} /><strong>Timed</strong></div>
-            <div><Trophy size={28} /><strong>Scoring</strong></div>
+            <div>
+              <Sparkles size={28} />
+              <strong>{selectedLevels.length} Levels</strong>
+            </div>
+            <div>
+              <Timer size={28} />
+              <strong>Timed</strong>
+            </div>
+            <div>
+              <Trophy size={28} />
+              <strong>Scoring</strong>
+            </div>
           </div>
-          <button className="primary big" onClick={() => startGame(difficulty)}>Start Playing</button>
+          <button className="primary big" onClick={() => startGame(difficulty)}>
+            Start Playing
+          </button>
         </main>
       )}
 
@@ -266,7 +304,12 @@ function App() {
               <div className="level-tag">
                 {difficultyConfig.label} - Level {currentLevel + 1} / {selectedLevels.length}
                 <span className="dots">
-                  {selectedLevels.map((item, index) => <span className={`dot ${index < currentLevel ? "done" : ""} ${index === currentLevel ? "active" : ""}`} key={item.id} />)}
+                  {selectedLevels.map((item, index) => (
+                    <span
+                      className={`dot ${index < currentLevel ? "done" : ""} ${index === currentLevel ? "active" : ""}`}
+                      key={item.id}
+                    />
+                  ))}
                 </span>
               </div>
               <h2>{level.title}</h2>
@@ -286,8 +329,18 @@ function App() {
                         </span>
                       </div>
                       <div className="toggle-row">
-                        <button className={role === "truth" ? "selected truth-btn" : ""} onClick={() => setRole(suspect.id, "truth")}><Check size={15} /> Truth</button>
-                        <button className={role === "liar" ? "selected liar-btn" : ""} onClick={() => setRole(suspect.id, "liar")}><X size={15} /> Liar</button>
+                        <button
+                          className={role === "truth" ? "selected truth-btn" : ""}
+                          onClick={() => setRole(suspect.id, "truth")}
+                        >
+                          <Check size={15} /> Truth
+                        </button>
+                        <button
+                          className={role === "liar" ? "selected liar-btn" : ""}
+                          onClick={() => setRole(suspect.id, "liar")}
+                        >
+                          <X size={15} /> Liar
+                        </button>
                       </div>
                     </article>
                   );
@@ -295,9 +348,15 @@ function App() {
               </div>
 
               <div className="statements-panel">
-                <header><span>Statements</span><span>{evaluatedCount ? `${validCount} / ${evaluatedCount} consistent` : "- / -"}</span></header>
+                <header>
+                  <span>Statements</span>
+                  <span>{evaluatedCount ? `${validCount} / ${evaluatedCount} consistent` : "- / -"}</span>
+                </header>
                 {level.statements.map((statement, index) => (
-                  <div className={`stmt ${evaluations[index]?.consistent === true ? "valid" : ""} ${evaluations[index]?.consistent === false ? "invalid" : ""}`} key={`${statement.speaker}-${index}`}>
+                  <div
+                    className={`stmt ${evaluations[index]?.consistent === true ? "valid" : ""} ${evaluations[index]?.consistent === false ? "invalid" : ""}`}
+                    key={`${statement.speaker}-${index}`}
+                  >
                     <span className="stmt-dot" />
                     <span>
                       <em>{statement.speaker.toUpperCase()}</em>
@@ -311,25 +370,65 @@ function App() {
             <aside className="sidebar">
               <div className="panel rules">
                 <h3>The Rules</h3>
-                <p><Check size={16} /> <span><strong>Truth-teller:</strong> every statement they make is true.</span></p>
-                <p><X size={16} /> <span><strong>Liar:</strong> every statement they make is false.</span></p>
+                <p>
+                  <Check size={16} />{" "}
+                  <span>
+                    <strong>Truth-teller:</strong> every statement they make is true.
+                  </span>
+                </p>
+                <p>
+                  <X size={16} />{" "}
+                  <span>
+                    <strong>Liar:</strong> every statement they make is false.
+                  </span>
+                </p>
                 {level.constraints?.truthCount && (
-                  <p><Trophy size={16} /> <span><strong>Level clue:</strong> exactly {level.constraints.truthCount} suspects are truth-tellers.</span></p>
+                  <p>
+                    <Trophy size={16} />{" "}
+                    <span>
+                      <strong>Level clue:</strong> exactly {level.constraints.truthCount} suspects are truth-tellers.
+                    </span>
+                  </p>
                 )}
-                <p><Gauge size={16} /> <span><strong>Difficulty:</strong> {difficultyConfig.label} mode changes time, hint cost, and scoring.</span></p>
-                <p><Scale size={16} /> <span>Find the one valid assignment consistent with all statements.</span></p>
+                <p>
+                  <Gauge size={16} />{" "}
+                  <span>
+                    <strong>Difficulty:</strong> {difficultyConfig.label} mode changes time, hint cost, and scoring.
+                  </span>
+                </p>
+                <p>
+                  <Scale size={16} /> <span>Find the one valid assignment consistent with all statements.</span>
+                </p>
               </div>
 
               <div className="panel">
                 <h3>Consistency</h3>
-                <div className="bar"><span style={{ width: `${consistencyPct}%` }} /></div>
-                <p className="mono">{evaluatedCount ? `${consistencyPct}% of evaluated statements consistent` : "Assign suspects to begin"}</p>
+                <div className="bar">
+                  <span style={{ width: `${consistencyPct}%` }} />
+                </div>
+                <p className="mono">
+                  {evaluatedCount
+                    ? `${consistencyPct}% of evaluated statements consistent`
+                    : "Assign suspects to begin"}
+                </p>
               </div>
 
               <div className="actions">
-                {!solved && <button className="primary" onClick={checkSolution} disabled={checking}>{checking ? "Checking..." : "Check solution"}</button>}
-                {!solved && <button className="secondary" onClick={showHint}><HelpCircle size={16} /> Get a hint</button>}
-                {solved && <button className="next" onClick={nextLevel}>{currentLevel < selectedLevels.length - 1 ? "Next level" : "Finish game"}</button>}
+                {!solved && (
+                  <button className="primary" onClick={checkSolution} disabled={checking}>
+                    {checking ? "Checking..." : "Check solution"}
+                  </button>
+                )}
+                {!solved && (
+                  <button className="secondary" onClick={showHint}>
+                    <HelpCircle size={16} /> Get a hint
+                  </button>
+                )}
+                {solved && (
+                  <button className="next" onClick={nextLevel}>
+                    {currentLevel < selectedLevels.length - 1 ? "Next level" : "Finish game"}
+                  </button>
+                )}
               </div>
 
               {feedback && (
@@ -349,15 +448,27 @@ function App() {
           <h2>Puzzle Master!</h2>
           <p>You cleared {DIFFICULTIES[difficulty].label} mode.</p>
           <div className="stats">
-            <span><strong>{score}</strong>Total score</span>
-            <span><strong>{totalTime}s</strong>Time used</span>
-            <span><strong>{hintsUsed}</strong>Hints used</span>
+            <span>
+              <strong>{score}</strong>Total score
+            </span>
+            <span>
+              <strong>{totalTime}s</strong>Time used
+            </span>
+            <span>
+              <strong>{hintsUsed}</strong>Hints used
+            </span>
           </div>
-          <button className="primary big" onClick={() => startGame(difficulty)}><RotateCcw size={17} /> Play again</button>
+          <button className="primary big" onClick={() => startGame(difficulty)}>
+            <RotateCcw size={17} /> Play again
+          </button>
         </main>
       )}
     </>
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+const rootElement = document.getElementById("root");
+
+if (rootElement) {
+  createRoot(rootElement).render(<App />);
+}

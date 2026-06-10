@@ -10,7 +10,11 @@ const puzzles = [
     ],
     statements: [
       { speaker: "alice", text: "Bob is a liar.", rule: { type: "role", suspect: "bob", role: "liar" } },
-      { speaker: "alice", text: "At least one of Alice or Bob is a truth-teller.", rule: { type: "atLeastOne", suspects: ["alice", "bob"], role: "truth" } },
+      {
+        speaker: "alice",
+        text: "At least one of Alice or Bob is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["alice", "bob"], role: "truth" }
+      },
       { speaker: "bob", text: "Alice is a liar.", rule: { type: "role", suspect: "alice", role: "liar" } }
     ],
     solution: { alice: "truth", bob: "liar" },
@@ -35,7 +39,8 @@ const puzzles = [
     ],
     solution: { carol: "truth", dave: "liar", eve: "truth" },
     hint: "Carol can be tested first. If she is truthful, Dave is a liar. That forces Eve to be truthful.",
-    explanation: "Carol tells the truth about Dave. Dave lies about Eve, so Eve is a truth-teller. Eve truthfully says Carol is a truth-teller."
+    explanation:
+      "Carol tells the truth about Dave. Dave lies about Eve, so Eve is a truth-teller. Eve truthfully says Carol is a truth-teller."
   },
   {
     id: "courtroom",
@@ -51,14 +56,19 @@ const puzzles = [
     ],
     statements: [
       { speaker: "frank", text: "Grace is a liar.", rule: { type: "role", suspect: "grace", role: "liar" } },
-      { speaker: "frank", text: "At least one of Henry or Iris is a truth-teller.", rule: { type: "atLeastOne", suspects: ["henry", "iris"], role: "truth" } },
+      {
+        speaker: "frank",
+        text: "At least one of Henry or Iris is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["henry", "iris"], role: "truth" }
+      },
       { speaker: "grace", text: "Henry is a truth-teller.", rule: { type: "role", suspect: "henry", role: "truth" } },
       { speaker: "henry", text: "Iris is a liar.", rule: { type: "role", suspect: "iris", role: "liar" } },
       { speaker: "iris", text: "Frank is a truth-teller.", rule: { type: "role", suspect: "frank", role: "truth" } }
     ],
     solution: { frank: "truth", grace: "liar", henry: "liar", iris: "truth" },
     hint: "Try Frank as truthful. His two claims tell you Grace is lying and that Henry or Iris must be truthful.",
-    explanation: "Frank and Iris tell the truth. Grace lies about Henry, and Henry lies about Iris, so the two-truth-teller clue fits exactly."
+    explanation:
+      "Frank and Iris tell the truth. Grace lies about Henry, and Henry lies about Iris, so the two-truth-teller clue fits exactly."
   },
   {
     id: "council-of-five",
@@ -82,7 +92,8 @@ const puzzles = [
     ],
     solution: { alan: "truth", betty: "truth", carl: "liar", diana: "liar", ethan: "truth" },
     hint: "Assume Alan is truthful and walk clockwise through the statements. The fifth statement should close the loop.",
-    explanation: "Alan, Betty, and Ethan tell the truth. Carl and Diana lie, and the five-person chain closes without contradiction."
+    explanation:
+      "Alan, Betty, and Ethan tell the truth. Carl and Diana lie, and the five-person chain closes without contradiction."
   },
   {
     id: "night-market",
@@ -96,14 +107,19 @@ const puzzles = [
       { id: "priya", name: "Priya", initials: "PR", av: "av-blue" }
     ],
     statements: [
-      { speaker: "maya", text: "At least one of Nate or Omar is a truth-teller.", rule: { type: "atLeastOne", suspects: ["nate", "omar"], role: "truth" } },
+      {
+        speaker: "maya",
+        text: "At least one of Nate or Omar is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["nate", "omar"], role: "truth" }
+      },
       { speaker: "nate", text: "Priya is a liar.", rule: { type: "role", suspect: "priya", role: "liar" } },
       { speaker: "omar", text: "Maya is a liar.", rule: { type: "role", suspect: "maya", role: "liar" } },
       { speaker: "priya", text: "Nate is a liar.", rule: { type: "role", suspect: "nate", role: "liar" } }
     ],
     solution: { maya: "truth", nate: "truth", omar: "liar", priya: "liar" },
     hint: "Nate and Priya directly oppose each other. Resolve them first, then test Maya's at-least-one claim.",
-    explanation: "Maya's at-least-one claim is satisfied by Nate. Nate truthfully identifies Priya as a liar, Omar lies about Maya, and Priya lies about Nate."
+    explanation:
+      "Maya's at-least-one claim is satisfied by Nate. Nate truthfully identifies Priya as a liar, Omar lies about Maya, and Priya lies about Nate."
   },
   {
     id: "academy-trial",
@@ -144,7 +160,11 @@ const puzzles = [
     ],
     statements: [
       { speaker: "victor", text: "Wanda is a liar.", rule: { type: "role", suspect: "wanda", role: "liar" } },
-      { speaker: "victor", text: "At least one of Zack or Amber is a truth-teller.", rule: { type: "atLeastOne", suspects: ["zack", "amber"], role: "truth" } },
+      {
+        speaker: "victor",
+        text: "At least one of Zack or Amber is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["zack", "amber"], role: "truth" }
+      },
       { speaker: "wanda", text: "Xena is a truth-teller.", rule: { type: "role", suspect: "xena", role: "truth" } },
       { speaker: "xena", text: "Yuki is a liar.", rule: { type: "role", suspect: "yuki", role: "liar" } },
       { speaker: "yuki", text: "Zack is a truth-teller.", rule: { type: "role", suspect: "zack", role: "truth" } },
@@ -153,7 +173,8 @@ const puzzles = [
     ],
     solution: { victor: "truth", wanda: "liar", xena: "liar", yuki: "truth", zack: "truth", amber: "liar" },
     hint: "Victor and Amber connect the ends of the chain. Try Victor as truthful, then follow each forced role.",
-    explanation: "Victor starts a consistent chain: Wanda lies, Xena lies, Yuki tells the truth, Zack tells the truth, and Amber lies about Victor."
+    explanation:
+      "Victor starts a consistent chain: Wanda lies, Xena lies, Yuki tells the truth, Zack tells the truth, and Amber lies about Victor."
   },
   {
     id: "final-verdict",
@@ -181,7 +202,8 @@ const puzzles = [
     ],
     solution: { leo: "truth", mia: "liar", noah: "liar", olive: "truth", pete: "liar", quinn2: "liar", ruby: "truth" },
     hint: "Leo and Ruby reinforce each other. If Leo is truthful, Ruby's final statement should agree.",
-    explanation: "Leo and Ruby tell the truth. Mia, Noah, Pete, and Quinn lie. Olive tells the truth, giving the final chain one consistent shape."
+    explanation:
+      "Leo and Ruby tell the truth. Mia, Noah, Pete, and Quinn lie. Olive tells the truth, giving the final chain one consistent shape."
   },
   {
     id: "harbor-ledger",
@@ -197,14 +219,23 @@ const puzzles = [
     ],
     statements: [
       { speaker: "milo", text: "Juno is a liar.", rule: { type: "role", suspect: "juno", role: "liar" } },
-      { speaker: "juno", text: "At least one of Juno or Milo is a liar.", rule: { type: "atLeastOne", suspects: ["juno", "milo"], role: "liar" } },
-      { speaker: "lina", text: "At least one of Juno or Milo is a liar.", rule: { type: "atLeastOne", suspects: ["juno", "milo"], role: "liar" } },
+      {
+        speaker: "juno",
+        text: "At least one of Juno or Milo is a liar.",
+        rule: { type: "atLeastOne", suspects: ["juno", "milo"], role: "liar" }
+      },
+      {
+        speaker: "lina",
+        text: "At least one of Juno or Milo is a liar.",
+        rule: { type: "atLeastOne", suspects: ["juno", "milo"], role: "liar" }
+      },
       { speaker: "kade", text: "Juno is a liar.", rule: { type: "role", suspect: "juno", role: "liar" } },
       { speaker: "milo", text: "Kade is a truth-teller.", rule: { type: "role", suspect: "kade", role: "truth" } }
     ],
     solution: { juno: "truth", kade: "liar", lina: "truth", milo: "liar" },
     hint: "Milo makes two claims. If Milo is lying, both of those claims must be false.",
-    explanation: "Juno and Lina tell the truth. Kade and Milo lie, and the two-truth-teller clue rules out the mirrored assignment."
+    explanation:
+      "Juno and Lina tell the truth. Kade and Milo lie, and the two-truth-teller clue rules out the mirrored assignment."
   },
   {
     id: "observatory-shift",
@@ -222,14 +253,27 @@ const puzzles = [
     statements: [
       { speaker: "pax", text: "Nova is a liar.", rule: { type: "role", suspect: "nova", role: "liar" } },
       { speaker: "orion", text: "Pax is a truth-teller.", rule: { type: "role", suspect: "pax", role: "truth" } },
-      { speaker: "sable", text: "At least one of Nova or Pax is a liar.", rule: { type: "atLeastOne", suspects: ["nova", "pax"], role: "liar" } },
-      { speaker: "nova", text: "At least one of Pax or Tess is a truth-teller.", rule: { type: "atLeastOne", suspects: ["pax", "tess"], role: "truth" } },
+      {
+        speaker: "sable",
+        text: "At least one of Nova or Pax is a liar.",
+        rule: { type: "atLeastOne", suspects: ["nova", "pax"], role: "liar" }
+      },
+      {
+        speaker: "nova",
+        text: "At least one of Pax or Tess is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["pax", "tess"], role: "truth" }
+      },
       { speaker: "tess", text: "Tess is a truth-teller.", rule: { type: "role", suspect: "tess", role: "truth" } },
-      { speaker: "tess", text: "At least one of Nova or Tess is a truth-teller.", rule: { type: "atLeastOne", suspects: ["nova", "tess"], role: "truth" } }
+      {
+        speaker: "tess",
+        text: "At least one of Nova or Tess is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["nova", "tess"], role: "truth" }
+      }
     ],
     solution: { nova: "truth", orion: "liar", pax: "liar", sable: "truth", tess: "truth" },
     hint: "The three-truth-teller clue is important. Tess also gives you a strong anchor.",
-    explanation: "Nova, Sable, and Tess are truthful. Orion and Pax lie, which makes the observatory log chain settle into one arrangement."
+    explanation:
+      "Nova, Sable, and Tess are truthful. Orion and Pax lie, which makes the observatory log chain settle into one arrangement."
   },
   {
     id: "museum-afterhours",
@@ -245,16 +289,33 @@ const puzzles = [
       { id: "elena", name: "Elena", initials: "EL", av: "av-amber" }
     ],
     statements: [
-      { speaker: "asher", text: "At least one of Asher or Dev is a truth-teller.", rule: { type: "atLeastOne", suspects: ["asher", "dev"], role: "truth" } },
-      { speaker: "elena", text: "At least one of Asher or Blair is a liar.", rule: { type: "atLeastOne", suspects: ["asher", "blair"], role: "liar" } },
-      { speaker: "blair", text: "At least one of Asher or Blair is a liar.", rule: { type: "atLeastOne", suspects: ["asher", "blair"], role: "liar" } },
+      {
+        speaker: "asher",
+        text: "At least one of Asher or Dev is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["asher", "dev"], role: "truth" }
+      },
+      {
+        speaker: "elena",
+        text: "At least one of Asher or Blair is a liar.",
+        rule: { type: "atLeastOne", suspects: ["asher", "blair"], role: "liar" }
+      },
+      {
+        speaker: "blair",
+        text: "At least one of Asher or Blair is a liar.",
+        rule: { type: "atLeastOne", suspects: ["asher", "blair"], role: "liar" }
+      },
       { speaker: "cora", text: "Dev is a liar.", rule: { type: "role", suspect: "dev", role: "liar" } },
-      { speaker: "dev", text: "At least one of Cora or Elena is a liar.", rule: { type: "atLeastOne", suspects: ["cora", "elena"], role: "liar" } },
+      {
+        speaker: "dev",
+        text: "At least one of Cora or Elena is a liar.",
+        rule: { type: "atLeastOne", suspects: ["cora", "elena"], role: "liar" }
+      },
       { speaker: "elena", text: "Dev is a liar.", rule: { type: "role", suspect: "dev", role: "liar" } }
     ],
     solution: { asher: "liar", blair: "truth", cora: "truth", dev: "liar", elena: "truth" },
     hint: "Cora and Elena agree about Dev. Decide whether that agreement can come from two liars.",
-    explanation: "Blair, Cora, and Elena tell the truth. Asher and Dev lie, and the exact count locks the museum case down."
+    explanation:
+      "Blair, Cora, and Elena tell the truth. Asher and Dev lie, and the exact count locks the museum case down."
   },
   {
     id: "railway-platform",
@@ -274,14 +335,31 @@ const puzzles = [
       { speaker: "glen", text: "Ivan is a truth-teller.", rule: { type: "role", suspect: "ivan", role: "truth" } },
       { speaker: "kai", text: "Ivan is a truth-teller.", rule: { type: "role", suspect: "ivan", role: "truth" } },
       { speaker: "faye", text: "Kai is a liar.", rule: { type: "role", suspect: "kai", role: "liar" } },
-      { speaker: "jules", text: "At least one of Glen or Jules is a liar.", rule: { type: "atLeastOne", suspects: ["glen", "jules"], role: "liar" } },
-      { speaker: "hana", text: "At least one of Ivan or Kai is a liar.", rule: { type: "atLeastOne", suspects: ["ivan", "kai"], role: "liar" } },
-      { speaker: "ivan", text: "At least one of Faye or Jules is a liar.", rule: { type: "atLeastOne", suspects: ["faye", "jules"], role: "liar" } },
-      { speaker: "hana", text: "At least one of Faye or Jules is a truth-teller.", rule: { type: "atLeastOne", suspects: ["faye", "jules"], role: "truth" } }
+      {
+        speaker: "jules",
+        text: "At least one of Glen or Jules is a liar.",
+        rule: { type: "atLeastOne", suspects: ["glen", "jules"], role: "liar" }
+      },
+      {
+        speaker: "hana",
+        text: "At least one of Ivan or Kai is a liar.",
+        rule: { type: "atLeastOne", suspects: ["ivan", "kai"], role: "liar" }
+      },
+      {
+        speaker: "ivan",
+        text: "At least one of Faye or Jules is a liar.",
+        rule: { type: "atLeastOne", suspects: ["faye", "jules"], role: "liar" }
+      },
+      {
+        speaker: "hana",
+        text: "At least one of Faye or Jules is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["faye", "jules"], role: "truth" }
+      }
     ],
     solution: { faye: "truth", glen: "liar", hana: "truth", ivan: "liar", jules: "truth", kai: "liar" },
     hint: "Glen and Kai make the same claim. If Ivan is not truthful, both of them become suspicious.",
-    explanation: "Faye, Hana, and Jules tell the truth. Glen, Ivan, and Kai lie, satisfying the railway platform's three-truth-teller clue."
+    explanation:
+      "Faye, Hana, and Jules tell the truth. Glen, Ivan, and Kai lie, satisfying the railway platform's three-truth-teller clue."
   },
   {
     id: "cipher-room",
@@ -298,17 +376,42 @@ const puzzles = [
       { id: "sol", name: "Sol", initials: "SO", av: "av-purple" }
     ],
     statements: [
-      { speaker: "sol", text: "At least one of Opal or Reed is a liar.", rule: { type: "atLeastOne", suspects: ["opal", "reed"], role: "liar" } },
-      { speaker: "reed", text: "At least one of Nyx or Opal is a truth-teller.", rule: { type: "atLeastOne", suspects: ["nyx", "opal"], role: "truth" } },
-      { speaker: "opal", text: "At least one of Nyx or Reed is a liar.", rule: { type: "atLeastOne", suspects: ["nyx", "reed"], role: "liar" } },
-      { speaker: "moss", text: "At least one of Nyx or Reed is a truth-teller.", rule: { type: "atLeastOne", suspects: ["nyx", "reed"], role: "truth" } },
+      {
+        speaker: "sol",
+        text: "At least one of Opal or Reed is a liar.",
+        rule: { type: "atLeastOne", suspects: ["opal", "reed"], role: "liar" }
+      },
+      {
+        speaker: "reed",
+        text: "At least one of Nyx or Opal is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["nyx", "opal"], role: "truth" }
+      },
+      {
+        speaker: "opal",
+        text: "At least one of Nyx or Reed is a liar.",
+        rule: { type: "atLeastOne", suspects: ["nyx", "reed"], role: "liar" }
+      },
+      {
+        speaker: "moss",
+        text: "At least one of Nyx or Reed is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["nyx", "reed"], role: "truth" }
+      },
       { speaker: "nyx", text: "Nyx is a truth-teller.", rule: { type: "role", suspect: "nyx", role: "truth" } },
-      { speaker: "lyra", text: "At least one of Moss or Reed is a liar.", rule: { type: "atLeastOne", suspects: ["moss", "reed"], role: "liar" } },
-      { speaker: "opal", text: "At least one of Nyx or Opal is a truth-teller.", rule: { type: "atLeastOne", suspects: ["nyx", "opal"], role: "truth" } }
+      {
+        speaker: "lyra",
+        text: "At least one of Moss or Reed is a liar.",
+        rule: { type: "atLeastOne", suspects: ["moss", "reed"], role: "liar" }
+      },
+      {
+        speaker: "opal",
+        text: "At least one of Nyx or Opal is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["nyx", "opal"], role: "truth" }
+      }
     ],
     solution: { lyra: "liar", moss: "truth", nyx: "liar", opal: "truth", reed: "truth", sol: "liar" },
     hint: "Nyx makes a self-claim. Test whether that claim can survive the three-truth-teller clue.",
-    explanation: "Moss, Opal, and Reed tell the truth. Lyra, Nyx, and Sol lie, and the cipher room has only one consistent decoding."
+    explanation:
+      "Moss, Opal, and Reed tell the truth. Lyra, Nyx, and Sol lie, and the cipher room has only one consistent decoding."
   },
   {
     id: "storm-council",
@@ -326,18 +429,39 @@ const puzzles = [
       { id: "gale", name: "Gale", initials: "GA", av: "av-teal" }
     ],
     statements: [
-      { speaker: "cyrus", text: "At least one of Cyrus or Ezra is a truth-teller.", rule: { type: "atLeastOne", suspects: ["cyrus", "ezra"], role: "truth" } },
+      {
+        speaker: "cyrus",
+        text: "At least one of Cyrus or Ezra is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["cyrus", "ezra"], role: "truth" }
+      },
       { speaker: "dove", text: "Bryn is a truth-teller.", rule: { type: "role", suspect: "bryn", role: "truth" } },
-      { speaker: "aria", text: "At least one of Aria or Fern is a truth-teller.", rule: { type: "atLeastOne", suspects: ["aria", "fern"], role: "truth" } },
-      { speaker: "ezra", text: "At least one of Cyrus or Dove is a liar.", rule: { type: "atLeastOne", suspects: ["cyrus", "dove"], role: "liar" } },
-      { speaker: "gale", text: "At least one of Cyrus or Gale is a truth-teller.", rule: { type: "atLeastOne", suspects: ["cyrus", "gale"], role: "truth" } },
-      { speaker: "fern", text: "At least one of Dove or Fern is a truth-teller.", rule: { type: "atLeastOne", suspects: ["dove", "fern"], role: "truth" } },
+      {
+        speaker: "aria",
+        text: "At least one of Aria or Fern is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["aria", "fern"], role: "truth" }
+      },
+      {
+        speaker: "ezra",
+        text: "At least one of Cyrus or Dove is a liar.",
+        rule: { type: "atLeastOne", suspects: ["cyrus", "dove"], role: "liar" }
+      },
+      {
+        speaker: "gale",
+        text: "At least one of Cyrus or Gale is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["cyrus", "gale"], role: "truth" }
+      },
+      {
+        speaker: "fern",
+        text: "At least one of Dove or Fern is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["dove", "fern"], role: "truth" }
+      },
       { speaker: "bryn", text: "Fern is a truth-teller.", rule: { type: "role", suspect: "fern", role: "truth" } },
       { speaker: "ezra", text: "Bryn is a liar.", rule: { type: "role", suspect: "bryn", role: "liar" } }
     ],
     solution: { aria: "truth", bryn: "liar", cyrus: "truth", dove: "liar", ezra: "truth", fern: "liar", gale: "truth" },
     hint: "Ezra speaks twice. In hard cases, repeated speakers are often the hinge.",
-    explanation: "Aria, Cyrus, Ezra, and Gale tell the truth. Bryn, Dove, and Fern lie, and the storm council has no second valid arrangement."
+    explanation:
+      "Aria, Cyrus, Ezra, and Gale tell the truth. Bryn, Dove, and Fern lie, and the storm council has no second valid arrangement."
   },
   {
     id: "midnight-archive",
@@ -356,17 +480,38 @@ const puzzles = [
     ],
     statements: [
       { speaker: "heath", text: "Heath is a truth-teller.", rule: { type: "role", suspect: "heath", role: "truth" } },
-      { speaker: "mina", text: "At least one of Heath or Jon is a truth-teller.", rule: { type: "atLeastOne", suspects: ["heath", "jon"], role: "truth" } },
-      { speaker: "nolan", text: "At least one of Jon or Nolan is a truth-teller.", rule: { type: "atLeastOne", suspects: ["jon", "nolan"], role: "truth" } },
+      {
+        speaker: "mina",
+        text: "At least one of Heath or Jon is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["heath", "jon"], role: "truth" }
+      },
+      {
+        speaker: "nolan",
+        text: "At least one of Jon or Nolan is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["jon", "nolan"], role: "truth" }
+      },
       { speaker: "isla", text: "Nolan is a truth-teller.", rule: { type: "role", suspect: "nolan", role: "truth" } },
       { speaker: "kira", text: "Jon is a liar.", rule: { type: "role", suspect: "jon", role: "liar" } },
-      { speaker: "luca", text: "At least one of Jon or Mina is a liar.", rule: { type: "atLeastOne", suspects: ["jon", "mina"], role: "liar" } },
-      { speaker: "jon", text: "At least one of Heath or Mina is a liar.", rule: { type: "atLeastOne", suspects: ["heath", "mina"], role: "liar" } },
-      { speaker: "isla", text: "At least one of Isla or Kira is a truth-teller.", rule: { type: "atLeastOne", suspects: ["isla", "kira"], role: "truth" } }
+      {
+        speaker: "luca",
+        text: "At least one of Jon or Mina is a liar.",
+        rule: { type: "atLeastOne", suspects: ["jon", "mina"], role: "liar" }
+      },
+      {
+        speaker: "jon",
+        text: "At least one of Heath or Mina is a liar.",
+        rule: { type: "atLeastOne", suspects: ["heath", "mina"], role: "liar" }
+      },
+      {
+        speaker: "isla",
+        text: "At least one of Isla or Kira is a truth-teller.",
+        rule: { type: "atLeastOne", suspects: ["isla", "kira"], role: "truth" }
+      }
     ],
     solution: { heath: "liar", isla: "truth", jon: "truth", kira: "liar", luca: "liar", mina: "truth", nolan: "truth" },
     hint: "Heath's self-claim cannot be taken at face value. Use Isla and Nolan to anchor the archive.",
-    explanation: "Isla, Jon, Mina, and Nolan tell the truth. Heath, Kira, and Luca lie, making this archive case uniquely consistent."
+    explanation:
+      "Isla, Jon, Mina, and Nolan tell the truth. Heath, Kira, and Luca lie, making this archive case uniquely consistent."
   }
 ];
 
@@ -423,7 +568,8 @@ function checkPuzzle(index, assignments) {
   const correct = puzzle.suspects.every((suspect) => assignments[suspect.id] === puzzle.solution[suspect.id]);
   const evaluations = puzzle.statements.map((statement) => evaluateStatement(statement, assignments));
   const constraints = evaluateConstraints(puzzle, assignments);
-  const consistent = evaluations.every((result) => result.consistent === true) && constraints.every((result) => result.consistent);
+  const consistent =
+    evaluations.every((result) => result.consistent === true) && constraints.every((result) => result.consistent);
 
   return {
     ok: true,

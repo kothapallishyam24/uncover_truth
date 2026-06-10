@@ -24,6 +24,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Establish foundational classes for puzzle representation
 
 **Tasks**:
+
 - [ ] Define Suspect, Statement, and Puzzle classes
 - [ ] Implement serialization methods
 - [ ] Create statement parser for logic expressions
@@ -38,6 +39,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Create flexible statement generator respecting difficulty levels
 
 **Tasks**:
+
 - [ ] Implement identity statements ("X is a Truth-teller")
 - [ ] Implement negation statements ("X is not a Liar")
 - [ ] Add compound statements with AND/OR (Medium+)
@@ -53,6 +55,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Build brute-force solver to validate uniqueness
 
 **Tasks**:
+
 - [ ] Implement statement evaluator
 - [ ] Create exhaustive solver (all 2^n assignments)
 - [ ] Add solution counter with early termination
@@ -68,6 +71,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Orchestrate all components into complete pipeline
 
 **Tasks**:
+
 - [ ] Implement generation loop with retry logic
 - [ ] Add fallback to pre-defined puzzles after 3 failures
 - [ ] Integrate DifficultyConfig for all three levels
@@ -83,6 +87,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Hook generator into existing game UI
 
 **Tasks**:
+
 - [ ] Add "New Random Game" button to main menu
 - [ ] Create difficulty selection UI
 - [ ] Integrate generated puzzles with existing display logic
@@ -98,6 +103,7 @@ The system consists of modular components working together to generate and valid
 **Goal**: Comprehensive validation and performance testing
 
 **Tasks**:
+
 - [ ] Unit tests (90%+ coverage)
 - [ ] Integration tests
 - [ ] Stress test: 1000 puzzles per difficulty

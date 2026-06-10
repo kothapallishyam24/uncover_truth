@@ -1,462 +1,175 @@
-# 🧩 Uncover Truth – Logic Puzzle Game
+# Uncover Truth
 
-## 📖 Overview
+Uncover Truth is a full-stack AGPLv3 logic puzzle game built with React, Vite, Express, Docker, automated tests, and GitLab compliance tooling.
 
-**Uncover Truth** is an interactive logic puzzle game where players must determine which suspects are telling the truth and which are lying. By analyzing statements and applying logical reasoning, players solve increasingly challenging puzzles across multiple levels.
+Players assign each suspect as a truth-teller or liar, then validate the only logically consistent solution. The application uses a React/Vite client, an Express API, shared JavaScript puzzle logic, and a production Docker image.
 
-The game features a modern React-based UI, timer-based challenges, a scoring system, and hints to assist players. It uses a full-stack architecture with Express.js backend, React frontend, and Docker containerization for easy deployment.
+## Project Description
 
----
+Use this GitLab project description:
 
-## 🎯 Features
-
-- 8 Progressive Puzzle Levels
-- Truth-Teller vs Liar Logic Mechanics
-- Interactive Suspect Assignment
-- Real-Time Consistency Checker
-- Countdown Timer
-- Scoring System with Time Bonus
-- Hint System
-- Responsive Design
-- End-Game Statistics Screen
-- RESTful API Backend
-- Modern React Frontend with Vite
-- Docker Support for Easy Deployment
-- Shared Puzzle Logic Engine
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **React** 18.2.0 - UI framework
-- **Vite** 5.1.4 - Build tool and dev server
-- **CSS3** - Styling
-- **Lucide React** - Icon library
-
-### Backend
-- **Node.js** 22 (Alpine) - Runtime
-- **Express.js** 4.18.3 - Web server framework
-- **JavaScript** - Server logic
-
-### DevOps & Deployment
-- **Docker** - Containerization
-- **Docker Compose** - Multi-container orchestration
-
----
-
-## 📂 Project Structure
-
-```
-uncover-truth/
-├── 📄 README.md                          # Project documentation (this file)
-├── 📄 package.json                       # Root package configuration
-├── 🐳 Dockerfile                         # Docker image configuration
-├── 🐳 docker-compose.yml                 # Docker Compose setup
-├── 🔍 .gitignore                         # Git ignore rules
-├── 🐙 .git/                              # Git repository
-├── 📊 app.log                            # Application logs
-├── 📋 .specify/                          # Specification files
-│
-├── 📁 client/                            # React frontend application
-│   ├── 📄 package.json                   # Client dependencies and scripts
-│   ├── 📄 package-lock.json              # Locked dependency versions
-│   ├── 📄 vite.config.js                 # Vite configuration
-│   ├── 📄 index.html                     # HTML entry point
-│   ├── 📁 src/                           # Source code
-│   │   ├── 📄 main.jsx                   # React app entry point
-│   │   └── 📄 styles.css                 # Global styles
-│   ├── 📁 dist/                          # Built output (generated)
-│   └── 📁 node_modules/                  # Dependencies (generated)
-│
-├── 📁 server/                            # Express.js backend
-│   ├── 📄 package.json                   # Server dependencies and scripts
-│   ├── 📄 package-lock.json              # Locked dependency versions
-│   ├── 📄 index.js                       # Express server entry point
-│   └── 📁 node_modules/                  # Dependencies (generated)
-│
-├── 📁 shared/                            # Shared logic between client & server
-│   └── 📄 puzzles.js                     # Puzzle definitions and validation engine
-│
-└── 📁 specs/                             # Project specifications and planning
-    └── 📁 directory/
-        ├── 📄 spec.md                    # Feature specifications
-        ├── 📄 plan.md                    # Implementation plan
-        └── 📄 tasks.md                   # Task list and TODOs
+```text
+Uncover Truth is a full-stack AGPLv3 logic puzzle game built with React, Vite, Express, Docker, automated tests, and GitLab compliance tooling.
 ```
 
----
+## Features
 
-## 📄 File Descriptions
+- Truth-teller and liar logic puzzles
+- Difficulty modes with scoring, timers, and hints
+- React frontend with Vite
+- Express API and static production serving
+- Shared puzzle validation logic
+- Docker and Docker Compose support
+- ESLint, Prettier, Knip, Vitest, coverage, Gitleaks, Git-Cliff, and GitLab CI configuration
 
-### Root Level Files
+## Requirements
 
-| File | Purpose |
-|------|---------|
-| `package.json` | Root npm configuration with install and build scripts for the monorepo |
-| `Dockerfile` | Multi-stage Docker configuration for building and deploying the app |
-| `docker-compose.yml` | Docker Compose setup to run the entire application in containers |
-| `README.md` | Project documentation and setup guide |
-| `app.log` | Application logs |
+- Node.js >= 20
+- npm
+- Docker and Docker Compose, optional
+- pre-commit, optional for local hooks
+- gitleaks and git-cliff, optional for local security scanning and changelog generation
 
-### Client Directory (`client/`)
+## Install
 
-The **React frontend** application built with Vite.
-
-| File | Purpose |
-|------|---------|
-| `package.json` | Frontend dependencies (React, Vite, Lucide) and scripts (`dev`, `build`, `preview`) |
-| `vite.config.js` | Vite build configuration for React |
-| `index.html` | Main HTML template with root div for React mounting |
-| `src/main.jsx` | React application entry point with component initialization |
-| `src/styles.css` | Global CSS styles for the application |
-| `dist/` | Built production-ready files (generated by `npm run build`) |
-
-**Build Scripts:**
-- `npm run dev` - Start development server on `0.0.0.0:5173`
-- `npm run build` - Build optimized production bundle
-- `npm run preview` - Preview production build locally
-
-### Server Directory (`server/`)
-
-The **Express.js backend** serving the API and static frontend files.
-
-| File | Purpose |
-|------|---------|
-| `package.json` | Backend dependencies (Express.js) and start script |
-| `index.js` | Express server configuration with API endpoints |
-
-**Key API Endpoints:**
-- `GET /api/health` - Health check
-- `GET /api/levels` - Get all puzzle levels with public data
-- `POST /api/levels/:index/check` - Validate solution for a puzzle
-- `GET *` - Serve React frontend (SPA routing)
-
-**Server Details:**
-- Runs on `PORT=3000` (configurable via environment variable)
-- Serves static files from `client/dist`
-- Uses JSON middleware for API requests
-
-### Shared Directory (`shared/`)
-
-Shared logic used by both client and server.
-
-| File | Purpose |
-|------|---------|
-| `puzzles.js` | Complete puzzle database with validation engine |
-
-**Content:**
-- Array of 8+ puzzle objects with complete definitions
-- Each puzzle includes: ID, title, description, time limit, suspects, statements, rules, solution, hints
-- `publicPuzzle()` function - Returns sanitized puzzle data for frontend
-- `checkPuzzle()` function - Validates user's solution against correct answer
-- Puzzle logic engine for truth-teller/liar consistency checking
-
-### Specs Directory (`specs/directory/`)
-
-Project specifications and planning documentation.
-
-| File | Purpose |
-|------|---------|
-| `spec.md` | Feature specification for Random Puzzle Generator (draft status) |
-| `plan.md` | Implementation roadmap and timeline |
-| `tasks.md` | Task checklist and TODOs for development |
-
----
-
-## 🎮 How to Play
-
-1. Click **Start Playing** on the main menu
-2. Read the statements made by each suspect
-3. Assign every suspect as:
-   - ✅ **Truth Teller** - always tells the truth
-   - ❌ **Liar** - always lies
-4. Observe the consistency indicators as you assign roles
-5. Click **Check Solution** to validate your answer
-6. Earn points based on correctness and time remaining
-7. Complete all levels to become the **Puzzle Master**
-
----
-
-## 📜 Game Rules
-
-### Truth Teller
-A truth-teller always makes true statements. If they say something about someone, it must be true.
-
-### Liar
-A liar always makes false statements. If they say something about someone, it must be false.
-
-### Objective
-Find the only assignment of Truth-Tellers and Liars that satisfies all statements in the puzzle with logical consistency.
-
----
-
-## 🏆 Scoring System
-
-| Action | Points |
-|----------|---------|
-| Complete Level | +100 |
-| Time Bonus | Remaining Time × 2 |
-| Use Hint | -10 |
-
----
-
-## 🧩 Puzzle Levels
-
-1. **The First Suspects** - 2 suspects, introduction to mechanics
-2. **The Three Witnesses** - 3 suspects, basic logic chains
-3. **The Courtroom** - 4 suspects, 2 truth-tellers and 2 liars
-4. **The Council of Five** - 5 suspects, complex statements
-5. **The Night Market** - 6 suspects, multiple constraints
-6. **The Academy Trial** - 7 suspects, advanced deduction
-7. **The Grand Deception** - 8 suspects, intricate logic
-8. **The Final Verdict** - Maximum difficulty puzzle
-
----
-
-## 🚀 Installation & Running
-
-### Prerequisites
-- **Node.js** >= 20.0.0
-- **npm** or **yarn**
-- (Optional) **Docker** and **Docker Compose**
-
-### Method 1: Local Development
-
-#### Setup
 ```bash
-# Navigate to project root
-cd uncover_truth
-
-# Install all dependencies (root, client, and server)
-npm run install:all
+npm install
 ```
 
-#### Run Development Server
+This installs the root tooling and workspace dependencies for `client` and `server`.
+
+## Run Locally
+
 ```bash
-# From root directory
+npm run build
 npm run dev
-
-# Or from server directory
-cd server && npm start
-
-# In another terminal, start the client dev server
-cd client && npm run dev
 ```
 
-The application will be available at `http://localhost:3000` (server) and `http://localhost:5173` (client dev).
+Open `http://localhost:3000`.
 
-#### Build for Production
+For frontend-only development:
+
 ```bash
+npm run dev --workspace client
+```
+
+The Vite dev server runs on `http://localhost:5173` and proxies `/api` to `http://localhost:3000`.
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:3000`.
+
+## Environment
+
+Copy `.env.example` when local overrides are needed.
+
+```text
+NODE_ENV=development
+PORT=3000
+```
+
+## Scripts
+
+```bash
+npm run install:all
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
+npm run knip
+npm run test
+npm run coverage
+npm run audit
+npm run changelog
+```
+
+## Compliance Validation
+
+Run the full local validation sequence before release:
+
+```bash
+npm install
+npm run lint
+npm run format:check
+npm run knip
+npm run test
+npm run coverage
+npm run audit
 npm run build
 ```
 
-This installs dependencies and builds the React frontend to `client/dist`.
+Coverage output is generated in `coverage/`, including `coverage/lcov.info`.
 
-### Method 2: Docker Deployment
+## Security
 
-#### Build and Run with Docker Compose
-```bash
-docker-compose up --build
-```
-
-The application will be available at `http://localhost:3000`
-
-**Environment Variables** (can be set in `docker-compose.yml`):
-- `NODE_ENV=production`
-- `PORT=3000`
-
-#### Manual Docker Build
-```bash
-# Build the image
-docker build -t truth-logic-game .
-
-# Run the container
-docker run -p 3000:3000 truth-logic-game
-```
-
-### Method 3: Direct Node.js
+Secret scanning is configured with `.gitleaks.toml`, GitLab CI, and pre-commit. Run locally with:
 
 ```bash
-# Build the client first
-cd client && npm install && npm run build
-
-# Go back to root
-cd ..
-
-# Install server dependencies
-cd server && npm install
-
-# Start the server
-npm start
+gitleaks detect --source . --config .gitleaks.toml --redact
 ```
 
----
+Dependency auditing is explicit:
 
-## 🏗️ Architecture
-
-### Full-Stack Architecture
-
-```
-┌─────────────────────────────────────────┐
-│         React Frontend (Vite)           │
-│        http://localhost:5173            │
-│  - main.jsx (React App Entry)           │
-│  - styles.css (Global Styles)           │
-│  - dist/ (Built Output)                 │
-└────────────────────┬────────────────────┘
-                     │ API Calls
-                     ↓
-┌─────────────────────────────────────────┐
-│      Express.js Backend Server          │
-│        http://localhost:3000            │
-│  - GET /api/levels                      │
-│  - POST /api/levels/:index/check        │
-│  - Static file serving                  │
-└────────────────────┬────────────────────┘
-                     │
-                     ↓
-┌─────────────────────────────────────────┐
-│      Shared Puzzle Logic (puzzles.js)   │
-│  - 8+ Puzzle Definitions                │
-│  - Solution Validation                  │
-│  - Consistency Checking                 │
-└─────────────────────────────────────────┘
-```
-
-### Docker Build Pipeline
-
-```
-Dockerfile (Multi-stage)
-    ↓
-Stage 1: Build
-  - Node 22 Alpine
-  - Install deps (server + client)
-  - Build React app (client/dist)
-    ↓
-Stage 2: Runtime
-  - Node 22 Alpine (lean image)
-  - Copy production server deps
-  - Copy built client
-  - EXPOSE 3000
-  - CMD: node server/index.js
-```
-
----
-
-## 📊 Development Workflow
-
-### Available npm Scripts
-
-**Root Level:**
 ```bash
-npm run install:all    # Install deps for all packages
-npm run dev            # Start development server
-npm run build          # Build everything
-npm run start          # Start production server
+npm audit --audit-level=high
 ```
 
-**Client (`client/package.json`):**
+Report vulnerabilities using the process in `SECURITY.md`.
+
+## Pre-commit Hooks
+
+Install and run hooks:
+
 ```bash
-npm run dev            # Dev server with Vite (port 5173)
-npm run build          # Build optimized bundle
-npm run preview        # Preview built bundle
+pre-commit install
+pre-commit run --all-files
 ```
 
-**Server (`server/package.json`):**
+Hooks cover whitespace, JSON/YAML checks, ESLint, and Gitleaks.
+
+## Changelog
+
+`CHANGELOG.md` follows Keep a Changelog and Semantic Versioning. Generate updates with:
+
 ```bash
-npm start              # Start Express server (port 3000)
+npm run changelog
 ```
 
----
+This uses `git-cliff -o CHANGELOG.md`.
 
-## 🎓 Learning Outcomes
+## Release Tags
 
-This project teaches:
+Do not create tags automatically from CI or automation. For the initial release, run:
 
-- **Logical Reasoning** - Players develop deductive logic skills
-- **Critical Thinking** - Analyzing multiple constraints simultaneously
-- **Problem Solving** - Finding the unique valid solution
-- **Decision Making** - Evaluating and validating hypotheses
-- **Full-Stack Development** - Frontend, backend, shared logic integration
-- **DevOps** - Docker containerization and deployment
-
----
-
-## 🔮 Future Enhancements
-
-- ✨ Random Puzzle Generator (in progress - see `specs/directory/spec.md`)
-- 🎯 Difficulty Modes (Easy, Medium, Hard)
-- 🏆 Leaderboard System
-- 🔊 Sound Effects and Animations
-- 👥 Multiplayer Challenges
-- 👤 User-Created Puzzles
-- 🌓 Dark/Light Theme Toggle
-- 📱 Mobile App Optimization
-- 🌍 Internationalization (Multi-language support)
-
----
-
-## 🔄 Git Workflow
-
-The project uses Git for version control. Key branches:
-
-- `main` - Production-ready code
-- `feature/` - Feature branches (e.g., `001-random-puzzle-generator`)
-- Development is tracked with commit history
-
-Recent commits visible in `app.log`
-
----
-
-## 🐛 Troubleshooting
-
-### Port Already in Use
-If port 3000 is already in use:
 ```bash
-# Set a different port
-PORT=8080 npm run dev
+git tag -a v1.0.0 -m "Initial release"
+git push origin v1.0.0
 ```
 
-### Dependencies Not Installed
-```bash
-npm run install:all
+## Repository Structure
+
+```text
+.
+├── client/              # React/Vite frontend
+├── server/              # Express server
+├── shared/              # Shared puzzle data and validation
+├── specs/               # Spec-kit feature docs
+├── test/                # Vitest test suite
+├── Dockerfile
+├── docker-compose.yml
+├── package.json
+└── README.md
 ```
 
-### Docker Build Issues
-```bash
-docker-compose down
-docker-compose up --build --no-cache
-```
+Generated dependency and build artifacts such as `node_modules/`, `client/dist/`, and `coverage/` are intentionally ignored.
 
-### Frontend Not Loading
-- Ensure `npm run build` was executed in client directory
-- Check that `client/dist` directory exists
-- Verify server is serving from correct path
+## License
 
----
-
-## 📝 Documentation Files
-
-- **README.md** - This file (project overview and setup)
-- **specs/directory/spec.md** - Random Puzzle Generator feature specification
-- **specs/directory/plan.md** - Implementation plan and roadmap
-- **specs/directory/tasks.md** - Development task list
-
----
-
-## 👨‍💻 Development Team
-
-Developed as an educational logic puzzle game to encourage analytical thinking and problem-solving skills through engaging gameplay and modern web technologies.
-
----
-
-## 📄 License
-
-This project is open-source and available for educational and learning purposes.
-
----
-
-## 📞 Support
-
-For issues, questions, or contributions, please refer to the project specifications in the `specs/directory/` folder or check the task list in `tasks.md`.
+This project is licensed under the GNU Affero General Public License v3.0 only. See `LICENSE`.
