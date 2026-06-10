@@ -1,14 +1,28 @@
+# Dependencies
+
 node_modules/
 client/node_modules/
 server/node_modules/
 
-coverage/
+# Build outputs
+
 dist/
 client/dist/
+server/dist/
+build/
+
+# Coverage
+
+coverage/
+.nyc_output/
+
+# Environment files
 
 .env
 .env.*
 !.env.example
+
+# Logs
 
 *.log
 logs/
@@ -17,14 +31,56 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-*.swp
-*.swo
+# Cache files
 
 .cache/
 .eslintcache
 .vite/
-.nyc_output/
+vitest-cache/
+
+# IDE files
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# Docker
+
+docker-data/
+*.pid
+
+# Temporary files
+
+tmp/
+temp/
+*.tmp
+
+# GitLab CI artifacts
+
+gl-coverage/
+artifacts/
+
+# Local testing
+
+playwright-report/
+test-results/
+
+# Package manager
+
+.pnpm-store/
+.npm/
+
+# Spec-Kit
+
+specify/.cache/
+
+# Misc
+
+*.bak
+*.orig

@@ -56,7 +56,10 @@ compliance:
   stage: compliance
   script:
     - npm run knip
-    - test -f CHANGELOG.md
-    - test -f cliff.toml
-    - test -f LICENSE
     - npm run build
+    - test -f CHANGELOG.md
+    - test -f LICENSE
+    - test -f SECURITY.md
+    - test -f CODE_OF_CONDUCT.md
+    - test -f CONTRIBUTING.md
+    - test -f cliff.toml
