@@ -1,0 +1,19 @@
+[33mcommit b3f608d169b9584a36db9c3b14f4010a0b26d8b5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev-files[m[33m, [m[1;33mtag: [m[1;33mv1.0.0[m[33m, [m[1;31morigin/dev-files[m[33m)[m
+Author: Prajesh_22 <prajeshkaniganti@gmail.com>
+Date:   Wed Jun 10 08:21:34 2026 +0000
+
+    Fix GitLab cache key limit issue
+
+[1mdiff --git a/.gitlab-ci.yml b/.gitlab-ci.yml[m
+[1mindex b7e4d44..23149c0 100644[m
+[1m--- a/.gitlab-ci.yml[m
+[1m+++ b/.gitlab-ci.yml[m
+[36m@@ -10,8 +10,6 @@[m [mcache:[m
+   key:[m
+     files:[m
+       - package-lock.json[m
+[31m-      - client/package-lock.json[m
+[31m-      - server/package-lock.json[m
+   paths:[m
+     - .npm/[m
+ [m

@@ -2,8 +2,10 @@ image: node:22-alpine
 
 stages:
   - lint
-  - security
+  - format
+  - type_check
   - test
+  - security
   - compliance
 
 cache:
@@ -20,7 +22,16 @@ lint:
   stage: lint
   script:
     - npm run lint
+
+format:
+  stage: format
+  script:
     - npm run format:check
+
+type_check:
+  stage: type_check
+  script:
+    - npm run type-check
 
 security:
   stage: security
@@ -40,6 +51,10 @@ test:
   stage: test
   script:
     - npm run test
+
+coverage:
+  stage: test
+  script:
     - npm run coverage
   artifacts:
     when: always

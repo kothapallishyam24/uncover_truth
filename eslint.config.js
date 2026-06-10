@@ -15,12 +15,23 @@ module.exports = [
       "dist/**"
     ]
   },
+
   js.configs.recommended,
+
   {
     rules: {
-      "no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true }]
+      "no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          ignoreRestSiblings: true
+        }
+      ]
     }
   },
+
+  // React application
   {
     files: ["client/**/*.{js,jsx}"],
     languageOptions: {
@@ -54,8 +65,10 @@ module.exports = [
       "react/prop-types": "off"
     }
   },
+
+  // Server/API/CommonJS files
   {
-    files: ["server/**/*.js", "shared/**/*.js", "api/**/*.js", "*.js"],
+    files: ["server/**/*.js", "shared/**/*.js", "api/**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
@@ -65,12 +78,72 @@ module.exports = [
       }
     }
   },
+
+  // Root config files
   {
-    files: ["**/*.test.{js,jsx}"],
+    files: ["eslint.config.js"],
     languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "commonjs",
       globals: {
+        ...globals.node
+      }
+    }
+  },
+
+  // Vitest config (ESM)
+  {
+    files: ["vitest.config.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: {
+        ...globals.node
+      }
+    }
+  },
+
+  // React test files
+  {
+    files: ["test/**/*.{js,jsx}", "**/*.test.jsx"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      parserOptions: {
+        ecmaFeatures: {
+          jsx: true
+        }
+      },
+      globals: {
+        ...globals.browser,
         ...globals.vitest,
-        ...globals.browser
+        ...globals.es2024
+      }
+    },
+    plugins: {
+      react
+    },
+    settings: {
+      react: {
+        version: "detect"
+      }
+    },
+    rules: {
+      "react/react-in-jsx-scope": "off",
+      "no-unused-vars": "off"
+    }
+  },
+
+  // CommonJS server tests
+  {
+    files: ["test/server.test.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node,
+        ...globals.vitest,
+        ...globals.es2024
       }
     }
   }
