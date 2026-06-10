@@ -3,27 +3,32 @@
 ## Core Principles
 
 ### 1. **Spec-Driven Development**
+
 - All features begin with a written specification, not code
 - Specs define "what" and "why" before planning "how"
 - Specifications are technology-agnostic and user-focused
 - Every specification includes acceptance criteria and user scenarios
 
 ### 2. **Clear User Value**
+
 - Every feature solves a real user problem
 - Requirements are validated with acceptance scenarios
 - User stories follow: "As a [user], I want [feature] so that [value]"
 
 ### 3. **Quality Over Speed**
+
 - Specifications are reviewed for completeness before planning
 - Plans are detailed and include testing phases
 - Code is validated against specs, not the reverse
 
 ### 4. **Progressive Complexity**
+
 - Features are built in phases with clear dependencies
 - Earlier phases provide value; later phases add depth
 - Each phase is independently testable
 
 ### 5. **Measurable Success**
+
 - All acceptance criteria are testable
 - Success is defined before implementation
 - Performance targets are explicit and measurable

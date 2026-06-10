@@ -1,0 +1,24 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-json
+  - repo: https://github.com/pre-commit/mirrors-eslint
+    rev: v9.18.0
+    hooks:
+      - id: eslint
+        files: ^(client|server|shared)/.*\.(js|jsx)$
+        additional_dependencies:
+          - "@eslint/js@9.18.0"
+          - eslint-plugin-react@7.37.3
+          - eslint-plugin-react-hooks@5.1.0
+          - eslint-plugin-jsx-a11y@6.10.2
+          - globals@15.14.0
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+        args: ["detect", "--source", ".", "--config", ".gitleaks.toml", "--redact"]

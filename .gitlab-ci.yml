@@ -1,0 +1,63 @@
+image: node:22-alpine
+
+stages:
+  - lint
+  - security
+  - test
+  - compliance
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+before_script:
+  - npm ci --cache .npm --prefer-offline
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+    - npm run format:check
+
+security:
+  stage: security
+  before_script: []
+  image:
+    name: zricethezav/gitleaks:v8.21.2
+    entrypoint: [""]
+  script:
+    - gitleaks detect --source . --config .gitleaks.toml --redact
+
+dependency_audit:
+  stage: security
+  script:
+    - npm audit --audit-level=high
+
+test:
+  stage: test
+  script:
+    - npm run test
+    - npm run coverage
+  artifacts:
+    when: always
+    paths:
+      - coverage/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+
+compliance:
+  stage: compliance
+  script:
+    - npm run knip
+    - npm run build
+    - test -f CHANGELOG.md
+    - test -f LICENSE
+    - test -f SECURITY.md
+    - test -f CODE_OF_CONDUCT.md
+    - test -f CONTRIBUTING.md
+    - test -f cliff.toml

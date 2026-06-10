@@ -41,6 +41,7 @@ Currently, puzzles are manually designed, limiting replayability and progression
 **So that** I can experience new challenges every time I play
 
 **Acceptance Criteria**:
+
 1. **Given** I am on the main menu, **When** I click "New Random Game", **Then** a puzzle is generated and displayed within 1 second
 2. **Given** a generated puzzle, **When** I examine the statements, **Then** all statements refer to valid suspects
 
@@ -53,6 +54,7 @@ Currently, puzzles are manually designed, limiting replayability and progression
 **So that** the game matches my logic skills
 
 **Acceptance Criteria**:
+
 1. **Given** the difficulty selection screen, **When** I select "Easy", **Then** the puzzle contains 2-3 suspects
 2. **Given** the difficulty selection screen, **When** I select "Hard", **Then** the puzzle contains 6+ suspects
 
@@ -65,6 +67,7 @@ Currently, puzzles are manually designed, limiting replayability and progression
 **So that** my deductions lead to a definitive conclusion
 
 **Acceptance Criteria**:
+
 1. **Given** any generated puzzle, **When** evaluated against all possible truth/lie assignments, **Then** exactly one assignment satisfies all statements
 
 ---

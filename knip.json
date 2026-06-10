@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreBinaries": ["git-cliff"],
+  "workspaces": {
+    ".": {
+      "entry": ["test/**/*.test.{js,jsx}"],
+      "project": ["*.js", "test/**/*.{js,jsx}"]
+    },
+    "client": {
+      "entry": [],
+      "project": ["src/**/*.{js,jsx}"]
+    },
+    "server": {
+      "entry": [],
+      "project": ["**/*.js"]
+    },
+    "shared": {
+      "entry": ["puzzles.js"],
+      "project": ["**/*.js"]
+    }
+  }
+}

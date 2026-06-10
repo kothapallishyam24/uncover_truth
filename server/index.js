@@ -29,8 +29,14 @@ app.get("*", (_req, res) => {
   res.sendFile(path.join(clientDist, "index.html"));
 });
 
-const server = app.listen(port, () => {
-  console.log(`Truth & Lies is running on http://localhost:${port}`);
-});
+function startServer(listenPort = port) {
+  return app.listen(listenPort, () => {
+    console.log(`Truth & Lies is running on http://localhost:${listenPort}`);
+  });
+}
 
-module.exports = { app, server };
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = { app, startServer };

@@ -1,0 +1,14 @@
+title = "Uncover Truth gitleaks configuration"
+
+[allowlist]
+description = "Allow documented placeholders and generated metadata"
+paths = [
+  '''package-lock\.json''',
+  '''client/package-lock\.json''',
+  '''server/package-lock\.json''',
+  '''coverage/.*'''
+]
+regexes = [
+  '''NODE_ENV=development''',
+  '''PORT=3000'''
+]
