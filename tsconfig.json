@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "esnext",
+
+    "jsx": "react-jsx",
+
+    "types": ["node"],
+
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": ["client/src/**/*", "server/**/*.js", "shared/**/*.js"],
+  "exclude": ["node_modules", "coverage", "dist", "client/dist", "test/**/*", "vitest.config.js"]
+}

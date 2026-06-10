@@ -516,7 +516,7 @@ const puzzles = [
 ];
 
 function publicPuzzle(puzzle) {
-  const { solution, ...safePuzzle } = puzzle;
+  const { solution: _solution, ...safePuzzle } = puzzle;
   return safePuzzle;
 }
 
