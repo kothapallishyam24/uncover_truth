@@ -1,0 +1,14 @@
+{
+  "name": "truth-logic-react",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm.cmd install --prefix server && npm.cmd install --prefix client",
+    "dev": "node server/index.js",
+    "build": "npm.cmd install --prefix server && npm.cmd install --prefix client && npm.cmd run build --prefix client",
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

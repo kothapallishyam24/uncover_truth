@@ -1,0 +1,36 @@
+const path = require("path");
+const express = require("express");
+const { puzzles, publicPuzzle, checkPuzzle } = require("../shared/puzzles");
+
+const app = express();
+const port = Number(process.env.PORT || 3000);
+const clientDist = path.join(__dirname, "..", "client", "dist");
+
+app.use(express.json());
+
+app.get("/api/health", (_req, res) => {
+  res.json({ ok: true });
+});
+
+app.get("/api/levels", (_req, res) => {
+  res.json({ levels: puzzles.map(publicPuzzle) });
+});
+
+app.post("/api/levels/:index/check", (req, res) => {
+  const index = Number(req.params.index);
+  const assignments = req.body?.assignments || {};
+  const result = checkPuzzle(index, assignments);
+  res.status(result.ok ? 200 : 400).json(result);
+});
+
+app.use(express.static(clientDist));
+
+app.get("*", (_req, res) => {
+  res.sendFile(path.join(clientDist, "index.html"));
+});
+
+const server = app.listen(port, () => {
+  console.log(`Truth & Lies is running on http://localhost:${port}`);
+});
+
+module.exports = { app, server };
