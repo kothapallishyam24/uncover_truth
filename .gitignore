@@ -37,6 +37,7 @@ yarn-error.log*
 .eslintcache
 .vite/
 vitest-cache/
+.vercel/
 
 # IDE files
 

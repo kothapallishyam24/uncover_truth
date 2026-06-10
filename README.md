@@ -63,6 +63,37 @@ docker compose up --build
 
 Open `http://localhost:3000`.
 
+## Vercel Deployment
+
+This repository is ready for Vercel.
+
+Recommended Vercel project settings:
+
+```text
+Framework Preset: Other
+Build Command: npm run build
+Output Directory: client/dist
+Install Command: npm install
+```
+
+The included `vercel.json` configures:
+
+- `client/dist` as the static frontend output
+- `/api/*` rewrites to the Express serverless function in `api/index.js`
+- SPA fallback rewrites to `index.html`
+
+Deploy with the Vercel CLI:
+
+```bash
+npm install -g vercel
+vercel
+vercel --prod
+```
+
+Or import the Git repository in the Vercel dashboard and deploy from the `main` branch.
+
+Note: the local Express server is still used for `npm run dev`. Vercel uses `api/index.js` as the serverless API entrypoint.
+
 ## Environment
 
 Copy `.env.example` when local overrides are needed.

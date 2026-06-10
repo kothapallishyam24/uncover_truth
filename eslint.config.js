@@ -55,7 +55,7 @@ module.exports = [
     }
   },
   {
-    files: ["server/**/*.js", "shared/**/*.js", "*.js"],
+    files: ["server/**/*.js", "shared/**/*.js", "api/**/*.js", "*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
