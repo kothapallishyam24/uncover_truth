@@ -1,6 +1,10 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import i18n from "../client/src/i18n";
+import en from "../client/src/i18n/en.json";
+import hi from "../client/src/i18n/hi.json";
+import te from "../client/src/i18n/te.json";
 import { App, evaluateRule, evaluateStatement, formatTime } from "../client/src/main.jsx";
 
 const levels = [
@@ -14,7 +18,8 @@ const levels = [
       { id: "bob", name: "Bob", initials: "BO", av: "av-teal" }
     ],
     statements: [{ speaker: "alice", text: "Bob is a liar.", rule: { type: "role", suspect: "bob", role: "liar" } }],
-    hint: "Start with Alice."
+    hint: "Start with Alice.",
+    explanation: "Alice truthfully identifies Bob as a liar."
   },
   {
     id: "three-witnesses",
@@ -34,17 +39,36 @@ const levels = [
   }
 ];
 
-function mockFetch() {
+function mockFetch(nextLevels = levels) {
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({
-      json: vi.fn().mockResolvedValue({ levels })
+      json: vi.fn().mockResolvedValue({ levels: nextLevels })
     })
   );
 }
 
-afterEach(() => {
+function flattenKeys(value, prefix = "") {
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => flattenKeys(item, `${prefix}.${index}`));
+  }
+
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([key, item]) => flattenKeys(item, prefix ? `${prefix}.${key}` : key));
+  }
+
+  return [prefix];
+}
+
+beforeEach(async () => {
+  window.localStorage.clear();
+  await i18n.changeLanguage("en");
+});
+
+afterEach(async () => {
   vi.unstubAllGlobals();
+  window.localStorage.clear();
+  await i18n.changeLanguage("en");
 });
 
 describe("client app", () => {
@@ -68,6 +92,52 @@ describe("client app", () => {
     await user.click(medium);
 
     await waitFor(() => expect(medium).toHaveClass("active"));
+  });
+
+  it("switches language instantly and persists the selection", async () => {
+    mockFetch();
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    const selector = await screen.findByLabelText("Language");
+    await user.selectOptions(selector, "hi");
+
+    expect(window.localStorage.getItem("i18nextLng")).toBe("hi");
+    expect(await screen.findByRole("button", { name: /खेल शुरू करें/i })).toBeInTheDocument();
+  });
+
+  it("falls back to API puzzle text when a puzzle translation key is missing", async () => {
+    mockFetch([
+      {
+        ...levels[0],
+        id: "untranslated-case",
+        title: "Fallback Case",
+        desc: "This description comes from the API.",
+        statements: [
+          {
+            speaker: "alice",
+            text: "Fallback statement from API.",
+            rule: { type: "role", suspect: "bob", role: "liar" }
+          }
+        ]
+      }
+    ]);
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(await screen.findByRole("button", { name: /start playing/i }));
+
+    expect(await screen.findByRole("heading", { name: "Fallback Case" })).toBeInTheDocument();
+    expect(screen.getByText("Fallback statement from API.")).toBeInTheDocument();
+  });
+
+  it("keeps identical translation keys across supported languages", () => {
+    const englishKeys = flattenKeys(en).sort();
+
+    expect(flattenKeys(hi).sort()).toEqual(englishKeys);
+    expect(flattenKeys(te).sort()).toEqual(englishKeys);
   });
 
   it("formats time and evaluates helper logic", () => {

@@ -1,25 +1,27 @@
-# Implementation Plan - Uncover_Truth (Truth & Lies Logic Puzzle Game)
+# cSpell:words cooldown leaderboards localStorage Netlify reflows
+
+# Implementation Plan - Uncover Truth (Truth & Lies Logic Puzzle Game)
 
 ## Architecture Overview
 
-Uncover_Truth is a client-side logic puzzle game built using a modular, event-driven architecture with Vanilla JavaScript. The system follows a Model-View-Controller (MVC) pattern where the state (Model) is managed centrally, the DOM (View) is updated reactively, and logic (Controller) handles user interactions and game rules.
+Uncover Truth is a React/Vite logic puzzle game with an Express API and shared puzzle validation helpers. The frontend manages game state through React components and hooks, while the shared logic layer keeps puzzle rules and validation consistent across client tests and server checks.
 
 ## System Components
 
 ### Game UI Layer
 
-Responsible for rendering the game board, level selection, timer display, and feedback messages. It utilizes CSS Grid and Flexbox for a responsive layout.
+Responsible for rendering the game board, difficulty selection, timer display, and feedback messages. It uses React components with CSS Grid and Flexbox for a responsive layout.
 
-- **Dynamic Level Selector:** Renders 8 progressive levels.
+- **Difficulty Selector:** Renders Easy, Medium, and Hard paths.
 - **Puzzle Grid:** Displays logic statements and character interactions.
 - **HUD:** Real-time updates for score, time, and hints.
 
 ### Puzzle Logic Engine
 
-The core engine that generates and manages the logical constraints for each level.
+The core engine that defines and manages the logical constraints for each level.
 
 - **Character Attribution:** Assigns "Truth Teller" or "Liar" roles.
-- **Statement Generator:** Creates logically sound statements based on character roles.
+- **Statement Rules:** Encode logically sound statements based on character roles.
 
 ### Validation Engine
 
@@ -58,8 +60,8 @@ Orchestrates the transition between the 8 difficulty tiers.
 
 ## Data Flow
 
-1. **Initialization:** Level Manager loads level data on startup.
-2. **Setup Phase:** Puzzle Logic Engine initializes characters and generates statements.
+1. **Initialization:** The React app fetches level data from `/api/levels`.
+2. **Setup Phase:** The selected level initializes suspects, statements, timer, and assignments.
 3. **Gameplay Loop:** User interaction triggers the Validation Engine to check the current state, which then signals the UI Layer to update.
 4. **End State:** Timer Manager or Validation Engine triggers the Level Manager to transition to the next level or display the final statistics screen.
 
@@ -74,7 +76,7 @@ Orchestrates the transition between the 8 difficulty tiers.
 
 ## Component Responsibilities
 
-- **UI Layer:** DOM manipulation and visual feedback.
+- **UI Layer:** React rendering and visual feedback.
 - **Logic Engines:** Rule enforcement and logical consistency.
 - **Managers:** Lifecycle control, state management, and cross-component coordination.
 
@@ -92,7 +94,7 @@ Orchestrates the transition between the 8 difficulty tiers.
 
 ## Performance Considerations
 
-- **DOM Efficiency:** Batching DOM updates to minimize reflows and repaints.
+- **Rendering Efficiency:** Keeping state updates scoped to minimize unnecessary re-renders.
 - **Memory Management:** Ensuring all event listeners and intervals are cleared during level transitions.
 - **Resource Loading:** Using lightweight SVG and CSS for all visual assets.
 
@@ -115,5 +117,5 @@ Orchestrates the transition between the 8 difficulty tiers.
 
 ## Deployment Strategy
 
-- **Static Hosting:** Deployed as a static site via GitHub Pages or Netlify.
+- **Hosted App:** Built with Vite and served through the Express server or Vercel configuration.
 - **Continuous Integration:** Automated linting and basic testing on every push.

@@ -4,6 +4,8 @@ Uncover Truth is a full-stack AGPLv3 logic puzzle game built with React, Vite, E
 
 Players assign each suspect as a truth-teller or liar, then validate the only logically consistent solution. The application uses a React/Vite client, an Express API, shared JavaScript puzzle logic, and a production Docker image.
 
+Live deployment: https://uncover-truth.vercel.app/
+
 ## Project Description
 
 Use this GitLab project description:
@@ -66,6 +68,8 @@ Open `http://localhost:3000`.
 ## Vercel Deployment
 
 This repository is ready for Vercel.
+
+Production URL: https://uncover-truth.vercel.app/
 
 Recommended Vercel project settings:
 
