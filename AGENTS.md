@@ -30,4 +30,3 @@ npm run test
 npm run coverage
 npm run audit
 npm run build
-```
