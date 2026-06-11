@@ -1,3 +1,5 @@
+# cSpell:words referential
+
 # Tasks: Random Puzzle Generator
 
 ## Feature Overview

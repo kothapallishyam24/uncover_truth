@@ -10,7 +10,7 @@
 
 ## Overview
 
-The Random Puzzle Generator is a core engine component for Uncover_Truth that dynamically creates logic puzzles of varying difficulty. These puzzles require players to identify who is telling the truth and who is lying based on a set of statements made by suspects.
+The Random Puzzle Generator is a core engine component for Uncover Truth that dynamically creates logic puzzles of varying difficulty. These puzzles require players to identify who is telling the truth and who is lying based on a set of statements made by suspects.
 
 ## Problem Statement
 
@@ -28,7 +28,7 @@ Currently, puzzles are manually designed, limiting replayability and progression
 - [ ] Puzzles generated within 1 second
 - [ ] 100% of puzzles have exactly one valid solution
 - [ ] Support Easy (2-3 suspects), Medium (4-5), Hard (6+)
-- [ ] Generation works entirely in browser (Vanilla JS)
+- [ ] Generation works in the browser and remains compatible with the React/Vite frontend
 
 ---
 
@@ -85,7 +85,7 @@ Currently, puzzles are manually designed, limiting replayability and progression
 ## Non-Functional Requirements
 
 - **NFR-001**: Performance: Generation < 1 second
-- **NFR-002**: Client-side execution: Vanilla JavaScript only
+- **NFR-002**: Client-side execution: compatible with the existing React/Vite frontend
 - **NFR-003**: Determinism: Support seed-based generation for puzzle sharing
 
 ---

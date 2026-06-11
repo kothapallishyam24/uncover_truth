@@ -1,0 +1,293 @@
+{
+  "app": {
+    "brand": "Truth & Lies",
+    "loading": "Loading puzzles...",
+    "score": "{{score}} pts",
+    "timer_empty": "--:--"
+  },
+  "home": {
+    "badge": "Logic Puzzle Game",
+    "title": "Uncover the Truth & Lies",
+    "intro": "Suspects make statements about each other. Some tell the truth. Some lie. Find the only consistent assignment.",
+    "choose_difficulty": "Choose difficulty",
+    "start": "Start Playing",
+    "levels": "{{count}} Levels",
+    "timed": "Timed",
+    "scoring": "Scoring"
+  },
+  "difficulty": {
+    "easy": {
+      "label": "Easy",
+      "summary": "Shorter cases with more breathing room."
+    },
+    "medium": {
+      "label": "Medium",
+      "summary": "Balanced puzzles with tighter chains."
+    },
+    "hard": {
+      "label": "Hard",
+      "summary": "Longer chains, less time, bigger rewards."
+    }
+  },
+  "game": {
+    "level_progress": "{{difficulty}} - Level {{current}} / {{total}}",
+    "suspects": "Suspects",
+    "unassigned": "UNASSIGNED",
+    "truth": "Truth",
+    "liar": "Liar",
+    "statements": "Statements",
+    "consistent_count": "{{valid}} / {{evaluated}} consistent",
+    "empty_consistency": "- / -",
+    "rules_title": "The Rules",
+    "truth_rule_label": "Truth-teller:",
+    "truth_rule_body": "every statement they make is true.",
+    "liar_rule_label": "Liar:",
+    "liar_rule_body": "every statement they make is false.",
+    "level_clue_label": "Level clue:",
+    "level_clue_body": "exactly {{count}} suspects are truth-tellers.",
+    "difficulty_label": "Difficulty:",
+    "difficulty_body": "{{difficulty}} mode changes time, hint cost, and scoring.",
+    "valid_assignment_rule": "Find the one valid assignment consistent with all statements.",
+    "consistency": "Consistency",
+    "consistency_percent": "{{percent}}% of evaluated statements consistent",
+    "assign_to_begin": "Assign suspects to begin",
+    "checking": "Checking...",
+    "check_solution": "Check solution",
+    "get_hint": "Get a hint",
+    "next_level": "Next level",
+    "finish_game": "Finish game"
+  },
+  "feedback": {
+    "api_unavailable_title": "API unavailable",
+    "api_unavailable_body": "Could not load puzzle data.",
+    "time_up_title": "Time's up",
+    "time_up_body": "The clock ran out. Use a hint, then keep solving.",
+    "hint_title": "Hint (-{{points}} pts)",
+    "incomplete_title": "Incomplete",
+    "incomplete_body": "Assign every suspect before checking.",
+    "solved_title": "Solved! +{{points}} points",
+    "not_quite_title": "Not quite",
+    "not_quite_body": "Some statements contradict your assignment. The red indicators show where the logic breaks.",
+    "check_failed_title": "Check failed",
+    "check_failed_body": "The server could not validate the solution."
+  },
+  "win": {
+    "title": "Puzzle Master!",
+    "cleared": "You cleared {{difficulty}} mode.",
+    "total_score": "Total score",
+    "time_used": "Time used",
+    "hints_used": "Hints used",
+    "play_again": "Play again"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी",
+    "te": "తెలుగు"
+  },
+  "sample": {
+    "welcome": "Welcome",
+    "start_game": "Start Game",
+    "puzzle_intro": "Analyze the statements carefully"
+  },
+  "puzzles": {
+    "first-suspects": {
+      "title": "The First Suspects",
+      "desc": "Two strangers make claims about each other. Only one assignment is consistent.",
+      "statements": ["Bob is a liar.", "At least one of Alice or Bob is a truth-teller.", "Alice is a liar."],
+      "hint": "Start with Alice. If Alice tells the truth, Bob must be a liar. Then Bob's statement about Alice must be false.",
+      "explanation": "Alice truthfully identifies Bob as a liar. Bob lies when he says Alice is a liar."
+    },
+    "three-witnesses": {
+      "title": "The Three Witnesses",
+      "desc": "Three people saw something. Their statements form a logic chain.",
+      "statements": ["Dave is a liar.", "Eve is a liar.", "Carol is a truth-teller."],
+      "hint": "Carol can be tested first. If she is truthful, Dave is a liar. That forces Eve to be truthful.",
+      "explanation": "Carol tells the truth about Dave. Dave lies about Eve, so Eve is a truth-teller. Eve truthfully says Carol is a truth-teller."
+    },
+    "courtroom": {
+      "title": "The Courtroom",
+      "desc": "Four defendants. Two tell the truth. Two lie. Find the valid arrangement.",
+      "statements": [
+        "Grace is a liar.",
+        "At least one of Henry or Iris is a truth-teller.",
+        "Henry is a truth-teller.",
+        "Iris is a liar.",
+        "Frank is a truth-teller."
+      ],
+      "hint": "Try Frank as truthful. His two claims tell you Grace is lying and that Henry or Iris must be truthful.",
+      "explanation": "Frank and Iris tell the truth. Grace lies about Henry, and Henry lies about Iris, so the two-truth-teller clue fits exactly."
+    },
+    "council-of-five": {
+      "title": "The Council of Five",
+      "desc": "Five councillors, each pointing fingers. Logic chains get longer.",
+      "statements": [
+        "Betty is a truth-teller.",
+        "Carl is a liar.",
+        "Diana is a truth-teller.",
+        "Ethan is a liar.",
+        "Alan is a truth-teller."
+      ],
+      "hint": "Assume Alan is truthful and walk clockwise through the statements. The fifth statement should close the loop.",
+      "explanation": "Alan, Betty, and Ethan tell the truth. Carl and Diana lie, and the five-person chain closes without contradiction."
+    },
+    "night-market": {
+      "title": "The Night Market",
+      "desc": "Vendors argue about who sold fake goods. An at-least-one statement changes the rhythm.",
+      "statements": [
+        "At least one of Nate or Omar is a truth-teller.",
+        "Priya is a liar.",
+        "Maya is a liar.",
+        "Nate is a liar."
+      ],
+      "hint": "Nate and Priya directly oppose each other. Resolve them first, then test Maya's at-least-one claim.",
+      "explanation": "Maya's at-least-one claim is satisfied by Nate. Nate truthfully identifies Priya as a liar, Omar lies about Maya, and Priya lies about Nate."
+    },
+    "academy-trial": {
+      "title": "The Academy Trial",
+      "desc": "Three truth-tellers among five. A harder constraint to satisfy.",
+      "statements": [
+        "Rose is a truth-teller.",
+        "Sam is a liar.",
+        "Tara is a liar.",
+        "Uri is a truth-teller.",
+        "Quinn is a truth-teller."
+      ],
+      "hint": "There are many truth-tellers here. Try Quinn as truthful and follow the chain until Uri speaks.",
+      "explanation": "Quinn, Rose, Tara, and Uri tell the truth. Sam lies about Tara, which lets the chain stay consistent."
+    },
+    "grand-deception": {
+      "title": "The Grand Deception",
+      "desc": "Six suspects. Longer circular logic with alternating pressure.",
+      "statements": [
+        "Wanda is a liar.",
+        "At least one of Zack or Amber is a truth-teller.",
+        "Xena is a truth-teller.",
+        "Yuki is a liar.",
+        "Zack is a truth-teller.",
+        "Amber is a liar.",
+        "Victor is a liar."
+      ],
+      "hint": "Victor and Amber connect the ends of the chain. Try Victor as truthful, then follow each forced role.",
+      "explanation": "Victor starts a consistent chain: Wanda lies, Xena lies, Yuki tells the truth, Zack tells the truth, and Amber lies about Victor."
+    },
+    "final-verdict": {
+      "title": "The Final Verdict",
+      "desc": "The ultimate puzzle. Seven suspects, one clean assignment, pure logic required.",
+      "statements": [
+        "Mia is a liar.",
+        "Noah is a truth-teller.",
+        "Olive is a liar.",
+        "Pete is a liar.",
+        "Quinn is a truth-teller.",
+        "Ruby is a liar.",
+        "Leo is a truth-teller."
+      ],
+      "hint": "Leo and Ruby reinforce each other. If Leo is truthful, Ruby's final statement should agree.",
+      "explanation": "Leo and Ruby tell the truth. Mia, Noah, Pete, and Quinn lie. Olive tells the truth, giving the final chain one consistent shape."
+    },
+    "harbor-ledger": {
+      "title": "The Harbor Ledger",
+      "desc": "Four dock clerks give overlapping claims about a missing shipment record.",
+      "statements": [
+        "Juno is a liar.",
+        "At least one of Juno or Milo is a liar.",
+        "At least one of Juno or Milo is a liar.",
+        "Juno is a liar.",
+        "Kade is a truth-teller."
+      ],
+      "hint": "Milo makes two claims. If Milo is lying, both of those claims must be false.",
+      "explanation": "Juno and Lina tell the truth. Kade and Milo lie, and the two-truth-teller clue rules out the mirrored assignment."
+    },
+    "observatory-shift": {
+      "title": "The Observatory Shift",
+      "desc": "Five night-watchers argue over who logged the telescope readings.",
+      "statements": [
+        "Nova is a liar.",
+        "Pax is a truth-teller.",
+        "At least one of Nova or Pax is a liar.",
+        "At least one of Pax or Tess is a truth-teller.",
+        "Tess is a truth-teller.",
+        "At least one of Nova or Tess is a truth-teller."
+      ],
+      "hint": "The three-truth-teller clue is important. Tess also gives you a strong anchor.",
+      "explanation": "Nova, Sable, and Tess are truthful. Orion and Pax lie, which makes the observatory log chain settle into one arrangement."
+    },
+    "museum-afterhours": {
+      "title": "Museum Afterhours",
+      "desc": "A gallery alarm went off, and the staff are not all being honest.",
+      "statements": [
+        "At least one of Asher or Dev is a truth-teller.",
+        "At least one of Asher or Blair is a liar.",
+        "At least one of Asher or Blair is a liar.",
+        "Dev is a liar.",
+        "At least one of Cora or Elena is a liar.",
+        "Dev is a liar."
+      ],
+      "hint": "Cora and Elena agree about Dev. Decide whether that agreement can come from two liars.",
+      "explanation": "Blair, Cora, and Elena tell the truth. Asher and Dev lie, and the exact count locks the museum case down."
+    },
+    "railway-platform": {
+      "title": "Railway Platform",
+      "desc": "Six passengers give tangled accounts before the last train leaves.",
+      "statements": [
+        "Ivan is a truth-teller.",
+        "Ivan is a truth-teller.",
+        "Kai is a liar.",
+        "At least one of Glen or Jules is a liar.",
+        "At least one of Ivan or Kai is a liar.",
+        "At least one of Faye or Jules is a liar.",
+        "At least one of Faye or Jules is a truth-teller."
+      ],
+      "hint": "Glen and Kai make the same claim. If Ivan is not truthful, both of them become suspicious.",
+      "explanation": "Faye, Hana, and Jules tell the truth. Glen, Ivan, and Kai lie, satisfying the railway platform's three-truth-teller clue."
+    },
+    "cipher-room": {
+      "title": "The Cipher Room",
+      "desc": "Six codebreakers debate which decoded message can be trusted.",
+      "statements": [
+        "At least one of Opal or Reed is a liar.",
+        "At least one of Nyx or Opal is a truth-teller.",
+        "At least one of Nyx or Reed is a liar.",
+        "At least one of Nyx or Reed is a truth-teller.",
+        "Nyx is a truth-teller.",
+        "At least one of Moss or Reed is a liar.",
+        "At least one of Nyx or Opal is a truth-teller."
+      ],
+      "hint": "Nyx makes a self-claim. Test whether that claim can survive the three-truth-teller clue.",
+      "explanation": "Moss, Opal, and Reed tell the truth. Lyra, Nyx, and Sol lie, and the cipher room has only one consistent decoding."
+    },
+    "storm-council": {
+      "title": "Storm Council",
+      "desc": "Seven islanders give testimony while a storm cuts off every easy answer.",
+      "statements": [
+        "At least one of Cyrus or Ezra is a truth-teller.",
+        "Bryn is a truth-teller.",
+        "At least one of Aria or Fern is a truth-teller.",
+        "At least one of Cyrus or Dove is a liar.",
+        "At least one of Cyrus or Gale is a truth-teller.",
+        "At least one of Dove or Fern is a truth-teller.",
+        "Fern is a truth-teller.",
+        "Bryn is a liar."
+      ],
+      "hint": "Ezra speaks twice. In hard cases, repeated speakers are often the hinge.",
+      "explanation": "Aria, Cyrus, Ezra, and Gale tell the truth. Bryn, Dove, and Fern lie, and the storm council has no second valid arrangement."
+    },
+    "midnight-archive": {
+      "title": "Midnight Archive",
+      "desc": "Seven archivists leave a maze of claims beside a sealed evidence box.",
+      "statements": [
+        "Heath is a truth-teller.",
+        "At least one of Heath or Jon is a truth-teller.",
+        "At least one of Jon or Nolan is a truth-teller.",
+        "Nolan is a truth-teller.",
+        "Jon is a liar.",
+        "At least one of Jon or Mina is a liar.",
+        "At least one of Heath or Mina is a liar.",
+        "At least one of Isla or Kira is a truth-teller."
+      ],
+      "hint": "Heath's self-claim cannot be taken at face value. Use Isla and Nolan to anchor the archive.",
+      "explanation": "Isla, Jon, Mina, and Nolan tell the truth. Heath, Kira, and Luca lie, making this archive case uniquely consistent."
+    }
+  }
+}

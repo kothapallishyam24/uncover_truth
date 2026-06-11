@@ -1,3 +1,5 @@
+# cSpell:words EARS replayability solvability
+
 # Feature Specification: Random Puzzle Generator
 
 **Feature Branch**: `001-random-puzzle-generator`
@@ -10,7 +12,7 @@
 
 ## Overview
 
-The Random Puzzle Generator is a core engine component for Uncover_Truth that dynamically creates logic puzzles of varying difficulty. These puzzles require players to identify who is telling the truth and who is lying based on a set of statements made by suspects.
+The Random Puzzle Generator is a core engine component for Uncover Truth that dynamically creates logic puzzles of varying difficulty. These puzzles require players to identify who is telling the truth and who is lying based on a set of statements made by suspects.
 
 ## Problem Statement
 
@@ -88,13 +90,13 @@ As a player, I want to know that every puzzle I play is logically consistent and
 
 - **NFR-001**: **Performance**: Puzzle generation and validation MUST complete in under 1 second.
 - **NFR-002**: **Determinism**: The generator SHOULD support seed-based generation to allow sharing specific puzzles.
-- **NFR-003**: **Client-Side Execution**: Generation MUST happen entirely in the browser (Vanilla JS).
+- **NFR-003**: **Client-Side Execution**: Generation MUST happen in the browser and remain compatible with the existing React/Vite frontend.
 
 ### Key Entities
 
 - **Suspect**: Represents a character in the puzzle. Attributes: `id`, `name`, `persona` (Truth-teller/Liar), `statement`.
 - **Puzzle**: The container for a single challenge. Attributes: `difficulty`, `suspects[]`, `solution`.
-- **Statement**: The logical claim made by a suspect. Attributes: `text`, `logic_expression`.
+- **Statement**: The logical claim made by a suspect. Attributes: `text`, `logicExpression`.
 
 ## Edge Cases
 
@@ -110,7 +112,7 @@ As a player, I want to know that every puzzle I play is logically consistent and
 
 ## Constraints
 
-- Must be compatible with the existing Vanilla JS architecture.
+- Must be compatible with the existing React/Vite architecture.
 - Must not rely on external libraries for the core generation logic.
 
 ## Acceptance Criteria (EARS)

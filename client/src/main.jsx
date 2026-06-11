@@ -1,35 +1,32 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Check, Gauge, HelpCircle, RotateCcw, Scale, Sparkles, Timer, Trophy, X, Zap } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { LanguageSelector } from "./components/LanguageSelector.jsx";
+import "./i18n";
 import "./styles.css";
 
 const DIFFICULTIES = {
   easy: {
-    label: "Easy",
     icon: Sparkles,
     levelIndexes: [0, 1, 2, 8, 9],
     timeMultiplier: 1.35,
     hintPenalty: 5,
-    bonusMultiplier: 1,
-    summary: "Shorter cases with more breathing room."
+    bonusMultiplier: 1
   },
   medium: {
-    label: "Medium",
     icon: Gauge,
     levelIndexes: [3, 4, 5, 9, 10, 11],
     timeMultiplier: 1,
     hintPenalty: 10,
-    bonusMultiplier: 1.25,
-    summary: "Balanced puzzles with tighter chains."
+    bonusMultiplier: 1.25
   },
   hard: {
-    label: "Hard",
     icon: Zap,
     levelIndexes: [6, 7, 11, 12, 13, 14],
     timeMultiplier: 0.75,
     hintPenalty: 15,
-    bonusMultiplier: 1.6,
-    summary: "Longer chains, less time, bigger rewards."
+    bonusMultiplier: 1.6
   }
 };
 
@@ -88,6 +85,7 @@ function highlight(text) {
 }
 
 export function App() {
+  const { t } = useTranslation();
   const [levels, setLevels] = useState([]);
   const [screen, setScreen] = useState("home");
   const [currentLevel, setCurrentLevel] = useState(0);
@@ -111,13 +109,25 @@ export function App() {
 
   const difficultyConfig = DIFFICULTIES[difficulty];
   const level = selectedLevels[currentLevel];
+  const difficultyLabel = t(`difficulty.${difficulty}.label`);
+
+  function puzzleText(field, fallback, index) {
+    const key = index === undefined ? `puzzles.${level.id}.${field}` : `puzzles.${level.id}.${field}.${index}`;
+    return t(key, { defaultValue: fallback });
+  }
 
   useEffect(() => {
     fetch("/api/levels")
       .then((res) => res.json())
       .then((data) => setLevels(data.levels))
-      .catch(() => setFeedback({ type: "fail", title: "API unavailable", body: "Could not load puzzle data." }));
-  }, []);
+      .catch(() =>
+        setFeedback({
+          type: "fail",
+          title: t("feedback.api_unavailable_title"),
+          body: t("feedback.api_unavailable_body")
+        })
+      );
+  }, [t]);
 
   useEffect(() => {
     if (screen !== "game" || solved || !level) return undefined;
@@ -125,14 +135,18 @@ export function App() {
       setTimeLeft((value) => {
         if (value <= 1) {
           window.clearInterval(timerId);
-          setFeedback({ type: "fail", title: "Time's up", body: "The clock ran out. Use a hint, then keep solving." });
+          setFeedback({
+            type: "fail",
+            title: t("feedback.time_up_title"),
+            body: t("feedback.time_up_body")
+          });
           return 0;
         }
         return value - 1;
       });
     }, 1000);
     return () => window.clearInterval(timerId);
-  }, [screen, solved, level, difficulty]);
+  }, [screen, solved, level, difficulty, t]);
 
   const evaluations = useMemo(() => {
     if (!level) return [];
@@ -181,14 +195,22 @@ export function App() {
   function showHint() {
     setHintsUsed((value) => value + 1);
     setScore((value) => Math.max(0, value - difficultyConfig.hintPenalty));
-    setFeedback({ type: "hint", title: `Hint (-${difficultyConfig.hintPenalty} pts)`, body: level.hint });
+    setFeedback({
+      type: "hint",
+      title: t("feedback.hint_title", { points: difficultyConfig.hintPenalty }),
+      body: puzzleText("hint", level.hint)
+    });
   }
 
   async function checkSolution() {
     if (!level.suspects.every((suspect) => assignments[suspect.id])) {
       setShake(true);
       window.setTimeout(() => setShake(false), 400);
-      setFeedback({ type: "fail", title: "Incomplete", body: "Assign every suspect before checking." });
+      setFeedback({
+        type: "fail",
+        title: t("feedback.incomplete_title"),
+        body: t("feedback.incomplete_body")
+      });
       return;
     }
 
@@ -206,18 +228,26 @@ export function App() {
         setSolved(true);
         setScore((value) => value + levelScore);
         setTotalTime((value) => value + Math.ceil(level.timeLimit * difficultyConfig.timeMultiplier) - timeLeft);
-        setFeedback({ type: "win", title: `Solved! +${levelScore} points`, body: result.explanation });
+        setFeedback({
+          type: "win",
+          title: t("feedback.solved_title", { points: levelScore }),
+          body: puzzleText("explanation", result.explanation)
+        });
       } else {
         setShake(true);
         window.setTimeout(() => setShake(false), 400);
         setFeedback({
           type: "fail",
-          title: "Not quite",
-          body: "Some statements contradict your assignment. The red indicators show where the logic breaks."
+          title: t("feedback.not_quite_title"),
+          body: t("feedback.not_quite_body")
         });
       }
     } catch {
-      setFeedback({ type: "fail", title: "Check failed", body: "The server could not validate the solution." });
+      setFeedback({
+        type: "fail",
+        title: t("feedback.check_failed_title"),
+        body: t("feedback.check_failed_body")
+      });
     } finally {
       setChecking(false);
     }
@@ -233,34 +263,30 @@ export function App() {
   }
 
   if (!levels.length) {
-    return <main className="loading">Loading puzzles...</main>;
+    return <main className="loading">{t("app.loading")}</main>;
   }
 
   return (
     <>
       <nav className="topbar">
         <div className="brand">
-          <Scale size={18} /> Truth<span>&</span>Lies
+          <Scale size={18} /> {t("app.brand")}
         </div>
         <div className="nav-meta">
-          <span className="score-pill">{score} pts</span>
+          <LanguageSelector />
+          <span className="score-pill">{t("app.score", { score })}</span>
           <span className={`timer-pill ${timeLeft <= 20 && screen === "game" ? "urgent" : ""}`}>
-            {screen === "game" ? formatTime(timeLeft) : "--:--"}
+            {screen === "game" ? formatTime(timeLeft) : t("app.timer_empty")}
           </span>
         </div>
       </nav>
 
       {screen === "home" && (
         <main className="screen home-screen">
-          <div className="home-badge">Logic Puzzle Game</div>
-          <h1>
-            Uncover the <span>Truth & Lies</span>
-          </h1>
-          <p>
-            Suspects make statements about each other. Some tell the truth. Some lie. Find the only consistent
-            assignment.
-          </p>
-          <div className="difficulty-grid" aria-label="Choose difficulty">
+          <div className="home-badge">{t("home.badge")}</div>
+          <h1>{t("home.title")}</h1>
+          <p>{t("home.intro")}</p>
+          <div className="difficulty-grid" aria-label={t("home.choose_difficulty")}>
             {Object.entries(DIFFICULTIES).map(([key, mode]) => {
               const Icon = mode.icon;
               return (
@@ -270,9 +296,9 @@ export function App() {
                   onClick={() => setDifficulty(key)}
                 >
                   <Icon size={24} />
-                  <strong>{mode.label}</strong>
-                  <span>{mode.summary}</span>
-                  <em>{mode.levelIndexes.length} levels</em>
+                  <strong>{t(`difficulty.${key}.label`)}</strong>
+                  <span>{t(`difficulty.${key}.summary`)}</span>
+                  <em>{t("home.levels", { count: mode.levelIndexes.length })}</em>
                 </button>
               );
             })}
@@ -280,19 +306,19 @@ export function App() {
           <div className="feature-grid">
             <div>
               <Sparkles size={28} />
-              <strong>{selectedLevels.length} Levels</strong>
+              <strong>{t("home.levels", { count: selectedLevels.length })}</strong>
             </div>
             <div>
               <Timer size={28} />
-              <strong>Timed</strong>
+              <strong>{t("home.timed")}</strong>
             </div>
             <div>
               <Trophy size={28} />
-              <strong>Scoring</strong>
+              <strong>{t("home.scoring")}</strong>
             </div>
           </div>
           <button className="primary big" onClick={() => startGame(difficulty)}>
-            Start Playing
+            {t("home.start")}
           </button>
         </main>
       )}
@@ -302,7 +328,11 @@ export function App() {
           <section className="game-layout">
             <div className="game-main">
               <div className="level-tag">
-                {difficultyConfig.label} - Level {currentLevel + 1} / {selectedLevels.length}
+                {t("game.level_progress", {
+                  difficulty: difficultyLabel,
+                  current: currentLevel + 1,
+                  total: selectedLevels.length
+                })}
                 <span className="dots">
                   {selectedLevels.map((item, index) => (
                     <span
@@ -312,10 +342,10 @@ export function App() {
                   ))}
                 </span>
               </div>
-              <h2>{level.title}</h2>
-              <p className="level-desc">{level.desc}</p>
+              <h2>{puzzleText("title", level.title)}</h2>
+              <p className="level-desc">{puzzleText("desc", level.desc)}</p>
 
-              <div className="label">Suspects</div>
+              <div className="label">{t("game.suspects")}</div>
               <div className={`suspects-grid ${shake ? "shake" : ""}`}>
                 {level.suspects.map((suspect) => {
                   const role = assignments[suspect.id];
@@ -325,7 +355,7 @@ export function App() {
                         <span className={`avatar ${suspect.av}`}>{suspect.initials}</span>
                         <span>
                           <strong>{suspect.name}</strong>
-                          <em>{role ? role.toUpperCase() : "UNASSIGNED"}</em>
+                          <em>{role ? t(`game.${role}`).toUpperCase() : t("game.unassigned")}</em>
                         </span>
                       </div>
                       <div className="toggle-row">
@@ -333,13 +363,13 @@ export function App() {
                           className={role === "truth" ? "selected truth-btn" : ""}
                           onClick={() => setRole(suspect.id, "truth")}
                         >
-                          <Check size={15} /> Truth
+                          <Check size={15} /> {t("game.truth")}
                         </button>
                         <button
                           className={role === "liar" ? "selected liar-btn" : ""}
                           onClick={() => setRole(suspect.id, "liar")}
                         >
-                          <X size={15} /> Liar
+                          <X size={15} /> {t("game.liar")}
                         </button>
                       </div>
                     </article>
@@ -349,8 +379,12 @@ export function App() {
 
               <div className="statements-panel">
                 <header>
-                  <span>Statements</span>
-                  <span>{evaluatedCount ? `${validCount} / ${evaluatedCount} consistent` : "- / -"}</span>
+                  <span>{t("game.statements")}</span>
+                  <span>
+                    {evaluatedCount
+                      ? t("game.consistent_count", { valid: validCount, evaluated: evaluatedCount })
+                      : t("game.empty_consistency")}
+                  </span>
                 </header>
                 {level.statements.map((statement, index) => (
                   <div
@@ -360,7 +394,7 @@ export function App() {
                     <span className="stmt-dot" />
                     <span>
                       <em>{statement.speaker.toUpperCase()}</em>
-                      <strong>{highlight(statement.text)}</strong>
+                      <strong>{highlight(puzzleText("statements", statement.text, index))}</strong>
                     </span>
                   </div>
                 ))}
@@ -369,64 +403,66 @@ export function App() {
 
             <aside className="sidebar">
               <div className="panel rules">
-                <h3>The Rules</h3>
+                <h3>{t("game.rules_title")}</h3>
                 <p>
                   <Check size={16} />{" "}
                   <span>
-                    <strong>Truth-teller:</strong> every statement they make is true.
+                    <strong>{t("game.truth_rule_label")}</strong> {t("game.truth_rule_body")}
                   </span>
                 </p>
                 <p>
                   <X size={16} />{" "}
                   <span>
-                    <strong>Liar:</strong> every statement they make is false.
+                    <strong>{t("game.liar_rule_label")}</strong> {t("game.liar_rule_body")}
                   </span>
                 </p>
                 {level.constraints?.truthCount && (
                   <p>
                     <Trophy size={16} />{" "}
                     <span>
-                      <strong>Level clue:</strong> exactly {level.constraints.truthCount} suspects are truth-tellers.
+                      <strong>{t("game.level_clue_label")}</strong>{" "}
+                      {t("game.level_clue_body", { count: level.constraints.truthCount })}
                     </span>
                   </p>
                 )}
                 <p>
                   <Gauge size={16} />{" "}
                   <span>
-                    <strong>Difficulty:</strong> {difficultyConfig.label} mode changes time, hint cost, and scoring.
+                    <strong>{t("game.difficulty_label")}</strong>{" "}
+                    {t("game.difficulty_body", { difficulty: difficultyLabel })}
                   </span>
                 </p>
                 <p>
-                  <Scale size={16} /> <span>Find the one valid assignment consistent with all statements.</span>
+                  <Scale size={16} /> <span>{t("game.valid_assignment_rule")}</span>
                 </p>
               </div>
 
               <div className="panel">
-                <h3>Consistency</h3>
+                <h3>{t("game.consistency")}</h3>
                 <div className="bar">
                   <span style={{ width: `${consistencyPct}%` }} />
                 </div>
                 <p className="mono">
                   {evaluatedCount
-                    ? `${consistencyPct}% of evaluated statements consistent`
-                    : "Assign suspects to begin"}
+                    ? t("game.consistency_percent", { percent: consistencyPct })
+                    : t("game.assign_to_begin")}
                 </p>
               </div>
 
               <div className="actions">
                 {!solved && (
                   <button className="primary" onClick={checkSolution} disabled={checking}>
-                    {checking ? "Checking..." : "Check solution"}
+                    {checking ? t("game.checking") : t("game.check_solution")}
                   </button>
                 )}
                 {!solved && (
                   <button className="secondary" onClick={showHint}>
-                    <HelpCircle size={16} /> Get a hint
+                    <HelpCircle size={16} /> {t("game.get_hint")}
                   </button>
                 )}
                 {solved && (
                   <button className="next" onClick={nextLevel}>
-                    {currentLevel < selectedLevels.length - 1 ? "Next level" : "Finish game"}
+                    {currentLevel < selectedLevels.length - 1 ? t("game.next_level") : t("game.finish_game")}
                   </button>
                 )}
               </div>
@@ -445,21 +481,24 @@ export function App() {
       {screen === "win" && (
         <main className="screen win-screen">
           <Trophy size={70} />
-          <h2>Puzzle Master!</h2>
-          <p>You cleared {DIFFICULTIES[difficulty].label} mode.</p>
+          <h2>{t("win.title")}</h2>
+          <p>{t("win.cleared", { difficulty: difficultyLabel })}</p>
           <div className="stats">
             <span>
-              <strong>{score}</strong>Total score
+              <strong>{score}</strong>
+              {t("win.total_score")}
             </span>
             <span>
-              <strong>{totalTime}s</strong>Time used
+              <strong>{totalTime}s</strong>
+              {t("win.time_used")}
             </span>
             <span>
-              <strong>{hintsUsed}</strong>Hints used
+              <strong>{hintsUsed}</strong>
+              {t("win.hints_used")}
             </span>
           </div>
           <button className="primary big" onClick={() => startGame(difficulty)}>
-            <RotateCcw size={17} /> Play again
+            <RotateCcw size={17} /> {t("win.play_again")}
           </button>
         </main>
       )}
