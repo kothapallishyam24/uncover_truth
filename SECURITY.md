@@ -23,3 +23,11 @@ This repository uses:
 - `npm audit --audit-level=high` for dependency auditing
 - GitLab CI security jobs
 - Pre-commit hooks for local checks
+
+## AI Provider Keys
+
+AI provider keys are Bring Your Own Key values entered by the user at runtime. They are request-scoped, kept in browser
+memory only, and sent directly to the backend for the selected AI request. Do not add provider keys to source files,
+Docker files, compose files, test fixtures, logs, screenshots, or documentation examples.
+
+The AI backend redacts request-scoped keys from provider error messages and does not persist them.

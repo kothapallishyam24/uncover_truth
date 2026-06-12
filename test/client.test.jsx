@@ -6,6 +6,7 @@ import en from "../client/src/i18n/en.json";
 import hi from "../client/src/i18n/hi.json";
 import te from "../client/src/i18n/te.json";
 import { App, evaluateRule, evaluateStatement, formatTime } from "../client/src/main.jsx";
+import { listAiProviders, requestAiAssistance } from "../client/src/services/aiClient.js";
 
 const levels = [
   {
@@ -39,11 +40,61 @@ const levels = [
   }
 ];
 
-function mockFetch(nextLevels = levels) {
+const aiProviders = [
+  {
+    id: "ollama",
+    label: "Ollama",
+    defaultModel: "llama3.1",
+    models: ["llama3.1", "mistral"],
+    requiresKey: false,
+    isLocal: true,
+    available: true
+  },
+  {
+    id: "openai",
+    label: "OpenAI",
+    defaultModel: "gpt-4o-mini",
+    models: ["gpt-4o-mini"],
+    requiresKey: true,
+    isLocal: false,
+    available: true
+  }
+];
+
+function mockFetch(nextLevels = levels, nextProviders = aiProviders) {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue({
-      json: vi.fn().mockResolvedValue({ levels: nextLevels })
+    vi.fn((url, options = {}) => {
+      if (url === "/api/ai/providers") {
+        return Promise.resolve({
+          ok: true,
+          json: vi.fn().mockResolvedValue({ providers: nextProviders })
+        });
+      }
+
+      if (url === "/api/ai/hint" || url === "/api/ai/explain") {
+        return Promise.resolve({
+          ok: true,
+          json: vi.fn().mockResolvedValue({
+            provider: "ollama",
+            model: "llama3.1",
+            mode: url.endsWith("explain") ? "explain" : "hint",
+            text: "AI says to test Alice first."
+          })
+        });
+      }
+
+      if (options.method === "POST") {
+        return Promise.resolve({
+          ok: true,
+          json: vi.fn().mockResolvedValue({ correct: false, consistent: false })
+        });
+      }
+
+      return Promise.resolve({
+        ok: true,
+        json: vi.fn().mockResolvedValue({ levels: nextLevels })
+      });
     })
   );
 }
@@ -131,6 +182,57 @@ describe("client app", () => {
 
     expect(await screen.findByRole("heading", { name: "Fallback Case" })).toBeInTheDocument();
     expect(screen.getByText("Fallback statement from API.")).toBeInTheDocument();
+  });
+
+  it("renders AI settings with provider, model, and local-only controls", async () => {
+    mockFetch();
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(await screen.findByRole("button", { name: /start playing/i }));
+    await user.click(await screen.findByRole("button", { name: /ai settings/i }));
+
+    expect(screen.getByRole("dialog", { name: /provider settings/i })).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText("Provider"), "openai");
+    expect(screen.getByLabelText("BYOK token")).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Local-only privacy mode"));
+    expect(screen.getByLabelText("Provider")).toHaveValue("ollama");
+    expect(screen.queryByLabelText("BYOK token")).not.toBeInTheDocument();
+  });
+
+  it("requests an AI hint without storing BYOK values", async () => {
+    mockFetch();
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    await user.click(await screen.findByRole("button", { name: /start playing/i }));
+    await user.click(await screen.findByRole("button", { name: /^ai hint$/i }));
+
+    expect(await screen.findByText("AI says to test Alice first.")).toBeInTheDocument();
+    expect(window.localStorage.getItem("openai")).toBeNull();
+  });
+
+  it("normalizes AI client success and error responses", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          json: vi.fn().mockResolvedValue({})
+        })
+        .mockResolvedValueOnce({
+          ok: false,
+          json: vi.fn().mockResolvedValue({ message: "Provider failed" })
+        })
+    );
+
+    await expect(listAiProviders()).resolves.toEqual([]);
+    await expect(requestAiAssistance("hint", {})).rejects.toThrow("Provider failed");
   });
 
   it("keeps identical translation keys across supported languages", () => {

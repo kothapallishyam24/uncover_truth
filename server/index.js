@@ -1,5 +1,6 @@
 const path = require("path");
 const express = require("express");
+const { createAiRouter } = require("./ai/aiRoutes");
 const { puzzles, publicPuzzle, checkPuzzle } = require("../shared/puzzles");
 
 const app = express();
@@ -7,6 +8,7 @@ const port = Number(process.env.PORT || 3000);
 const clientDist = path.join(__dirname, "..", "client", "dist");
 
 app.use(express.json());
+app.use("/api/ai", createAiRouter());
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true });

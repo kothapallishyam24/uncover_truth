@@ -727,6 +727,10 @@ h2 {
   gap: 8px;
 }
 
+.ai-action {
+  color: #d3ccff;
+}
+
 .feedback {
   padding: 14px;
   border-radius: 8px;
@@ -791,6 +795,111 @@ h2 {
   font:
     700 30px "JetBrains Mono",
     monospace;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.62);
+  animation: fadeUp 0.18s ease both;
+}
+
+.ai-modal {
+  width: min(440px, 100%);
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.ai-modal header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.ai-modal h3 {
+  margin: 2px 0 0;
+  font-size: 22px;
+}
+
+.modal-kicker,
+.field span,
+.ai-note {
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.field span,
+.check-line span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.field select,
+.field input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  padding: 0 12px;
+}
+
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.check-line input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.ai-note {
+  margin: 16px 0 0;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .shake {
