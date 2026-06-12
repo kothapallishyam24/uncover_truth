@@ -57,6 +57,25 @@
     "next_level": "अगला स्तर",
     "finish_game": "खेल समाप्त करें"
   },
+  "ai": {
+    "assistance": "AI assistance",
+    "settings_title": "Provider settings",
+    "close_settings": "Close AI settings",
+    "local_only": "Local-only privacy mode",
+    "provider": "Provider",
+    "model": "Model",
+    "unavailable": "unavailable",
+    "byok_token": "BYOK token",
+    "byok_placeholder": "Used for this browser session only",
+    "memory_note": "Keys are kept in memory only and sent with each AI request.",
+    "settings_button": "AI settings",
+    "hint_button": "AI hint",
+    "explanation_button": "AI explanation",
+    "loading": "Asking AI...",
+    "hint_title": "AI hint",
+    "explanation_title": "AI explanation",
+    "unavailable_title": "AI unavailable"
+  },
   "feedback": {
     "api_unavailable_title": "API उपलब्ध नहीं",
     "api_unavailable_body": "पहेली डेटा लोड नहीं हो सका।",

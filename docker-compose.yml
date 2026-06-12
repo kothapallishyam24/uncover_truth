@@ -6,3 +6,7 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=3000
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - AI_REQUEST_TIMEOUT_MS=15000
+      - AI_RATE_LIMIT_WINDOW_MS=60000
+      - AI_RATE_LIMIT_MAX=20

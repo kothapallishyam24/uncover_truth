@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Check, Gauge, HelpCircle, RotateCcw, Scale, Sparkles, Timer, Trophy, X, Zap } from "lucide-react";
+import { Check, Gauge, HelpCircle, RotateCcw, Scale, Settings, Sparkles, Timer, Trophy, X, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { AIHintButton } from "./components/AIHintButton.jsx";
+import { AISettingsModal } from "./components/AISettingsModal.jsx";
 import { LanguageSelector } from "./components/LanguageSelector.jsx";
 import "./i18n";
 import "./styles.css";
+import { listAiProviders, requestAiAssistance } from "./services/aiClient.js";
 
 const DIFFICULTIES = {
   easy: {
@@ -99,6 +102,16 @@ export function App() {
   const [checking, setChecking] = useState(false);
   const [shake, setShake] = useState(false);
   const [difficulty, setDifficulty] = useState("easy");
+  const [aiProviders, setAiProviders] = useState([]);
+  const [aiSettingsOpen, setAiSettingsOpen] = useState(false);
+  const [aiLoadingMode, setAiLoadingMode] = useState(null);
+  const [aiFeedback, setAiFeedback] = useState(null);
+  const [aiSettings, setAiSettings] = useState({
+    provider: "ollama",
+    model: "llama3.1",
+    localOnly: false,
+    apiKeys: {}
+  });
 
   const selectedLevels = useMemo(() => {
     const mode = DIFFICULTIES[difficulty];
@@ -128,6 +141,24 @@ export function App() {
         })
       );
   }, [t]);
+
+  useEffect(() => {
+    listAiProviders()
+      .then((providers) => {
+        setAiProviders(providers);
+        setAiSettings((current) => {
+          const preferredProvider = providers.find((provider) => provider.id === current.provider) || providers[0];
+          if (!preferredProvider) return current;
+
+          return {
+            ...current,
+            provider: preferredProvider.id,
+            model: preferredProvider.models.includes(current.model) ? current.model : preferredProvider.defaultModel
+          };
+        });
+      })
+      .catch(() => setAiProviders([]));
+  }, []);
 
   useEffect(() => {
     if (screen !== "game" || solved || !level) return undefined;
@@ -165,6 +196,7 @@ export function App() {
     setTimeLeft(Math.ceil(nextLevel.timeLimit * difficultyConfig.timeMultiplier));
     setSolved(false);
     setFeedback(null);
+    setAiFeedback(null);
     setShake(false);
     setScreen("game");
   }
@@ -182,6 +214,7 @@ export function App() {
     setTimeLeft(Math.ceil(firstLevel.timeLimit * mode.timeMultiplier));
     setSolved(false);
     setFeedback(null);
+    setAiFeedback(null);
     setShake(false);
     setScreen("game");
   }
@@ -190,6 +223,7 @@ export function App() {
     if (solved) return;
     setAssignments((current) => ({ ...current, [id]: current[id] === role ? null : role }));
     setFeedback(null);
+    setAiFeedback(null);
   }
 
   function showHint() {
@@ -250,6 +284,38 @@ export function App() {
       });
     } finally {
       setChecking(false);
+    }
+  }
+
+  async function askAi(mode) {
+    const provider = aiProviders.find((item) => item.id === aiSettings.provider);
+    const apiKey = provider?.requiresKey ? aiSettings.apiKeys[provider.id] : undefined;
+
+    setAiLoadingMode(mode);
+    setAiFeedback(null);
+    try {
+      const result = await requestAiAssistance(mode, {
+        provider: aiSettings.provider,
+        model: aiSettings.model,
+        apiKey,
+        localOnly: aiSettings.localOnly,
+        puzzleIndex: level.sourceIndex,
+        assignments
+      });
+
+      setAiFeedback({
+        type: "hint",
+        title: mode === "explain" ? t("ai.explanation_title") : t("ai.hint_title"),
+        body: result.text
+      });
+    } catch (error) {
+      setAiFeedback({
+        type: "fail",
+        title: t("ai.unavailable_title"),
+        body: error.message
+      });
+    } finally {
+      setAiLoadingMode(null);
     }
   }
 
@@ -460,6 +526,25 @@ export function App() {
                     <HelpCircle size={16} /> {t("game.get_hint")}
                   </button>
                 )}
+                {!solved && (
+                  <>
+                    <button className="secondary" onClick={() => setAiSettingsOpen(true)}>
+                      <Settings size={16} /> {t("ai.settings_button")}
+                    </button>
+                    <AIHintButton
+                      mode="hint"
+                      loading={aiLoadingMode === "hint"}
+                      disabled={!aiProviders.length}
+                      onClick={() => askAi("hint")}
+                    />
+                    <AIHintButton
+                      mode="explain"
+                      loading={aiLoadingMode === "explain"}
+                      disabled={!aiProviders.length}
+                      onClick={() => askAi("explain")}
+                    />
+                  </>
+                )}
                 {solved && (
                   <button className="next" onClick={nextLevel}>
                     {currentLevel < selectedLevels.length - 1 ? t("game.next_level") : t("game.finish_game")}
@@ -471,6 +556,12 @@ export function App() {
                 <div className={`feedback ${feedback.type}`}>
                   <strong>{feedback.title}</strong>
                   <p>{feedback.body}</p>
+                </div>
+              )}
+              {aiFeedback && (
+                <div className={`feedback ${aiFeedback.type}`}>
+                  <strong>{aiFeedback.title}</strong>
+                  <p>{aiFeedback.body}</p>
                 </div>
               )}
             </aside>
@@ -501,6 +592,15 @@ export function App() {
             <RotateCcw size={17} /> {t("win.play_again")}
           </button>
         </main>
+      )}
+
+      {aiSettingsOpen && (
+        <AISettingsModal
+          providers={aiProviders}
+          settings={aiSettings}
+          onChange={setAiSettings}
+          onClose={() => setAiSettingsOpen(false)}
+        />
       )}
     </>
   );

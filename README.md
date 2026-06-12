@@ -18,6 +18,7 @@ Uncover Truth is a full-stack AGPLv3 logic puzzle game built with React, Vite, E
 
 - Truth-teller and liar logic puzzles
 - Difficulty modes with scoring, timers, and hints
+- Optional AI hints and solution explanations through Ollama or BYOK cloud providers
 - React frontend with Vite
 - Express API and static production serving
 - Shared puzzle validation logic
@@ -65,6 +66,9 @@ docker compose up --build
 
 Open `http://localhost:3000`.
 
+If Ollama is running on the host machine, Docker Desktop users can keep the default `OLLAMA_BASE_URL` value from
+`docker-compose.yml`. Linux users may need to set `OLLAMA_BASE_URL` to an address reachable from the container.
+
 ## Vercel Deployment
 
 This repository is ready for Vercel.
@@ -105,7 +109,52 @@ Copy `.env.example` when local overrides are needed.
 ```text
 NODE_ENV=development
 PORT=3000
+OLLAMA_BASE_URL=http://host.docker.internal:11434
+AI_REQUEST_TIMEOUT_MS=15000
+AI_RATE_LIMIT_WINDOW_MS=60000
+AI_RATE_LIMIT_MAX=20
 ```
+
+## AI Assistance
+
+AI assistance is optional and request-scoped. The game supports:
+
+- Ollama for local inference without an API key
+- OpenAI, Gemini, and Anthropic through Bring Your Own Key tokens entered in the browser
+- Local-only privacy mode, which restricts AI requests to Ollama
+- AI hint generation and AI solution explanation requests
+
+BYOK tokens are held only in browser memory and sent with each AI request. They are not written to `localStorage`,
+server environment files, logs, or the repository.
+
+Start Ollama locally, then pull a supported model:
+
+```bash
+ollama pull llama3.1
+```
+
+The backend checks Ollama through `OLLAMA_BASE_URL`, defaulting to `http://localhost:11434` outside Docker.
+
+AI API examples:
+
+```bash
+curl http://localhost:3000/api/ai/providers
+```
+
+```bash
+curl -X POST http://localhost:3000/api/ai/hint \
+  -H "Content-Type: application/json" \
+  -d '{"provider":"ollama","model":"llama3.1","puzzleIndex":0,"assignments":{"alice":"truth"}}'
+```
+
+```bash
+curl -X POST http://localhost:3000/api/ai/explain \
+  -H "Content-Type: application/json" \
+  -d '{"provider":"openai","model":"gpt-4o-mini","apiKey":"request-scoped-token","puzzleIndex":0,"assignments":{}}'
+```
+
+Migration note: no database or saved-key migration is required. Existing players see the same puzzle behavior until
+they choose to use AI settings.
 
 ## Scripts
 
